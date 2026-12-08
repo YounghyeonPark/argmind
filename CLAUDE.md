@@ -601,6 +601,10 @@ one** — passed at 0, failed 2 of 3 drawn, one of them the false finish (the ex
 named). **The minutes went the other way: failed at 0, 3 of 3 drawn** — the strict check that
 fails the release is failing an unlucky draw. The bug fix, the test and the split went 2 of 3. n
 = 3 a task, and not how the application runs work, which is at 0.
+**The owner's decision, the same day: temperature 0 stays the standard**, for the application and
+for `--bin release` — no temperature has a ground for being chosen, 0 reproduces a failure
+commit for commit, and it is what ships. Sampling is a diagnostic run by hand when a release
+result flips, to tell a fragile task turning over from a real regression; never a bar.
 
 ## What is NOT built
 
