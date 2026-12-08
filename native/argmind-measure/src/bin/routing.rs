@@ -218,6 +218,12 @@ fn main() {
         println!("    모델에게 물은 것 {}번 (세 번 × {}문장) · 한 번에 중앙값 {:.2}초, 90% {:.2}초, 가장 느린 것 {:.2}초",
                  costs.len(), all.len(), costs[costs.len() / 2], costs[costs.len() * 9 / 10], costs[costs.len() - 1]);
     }
+    let (bn, br, _) = score(&all, &rules, &|s| s == "borrowed");
+    argmind_measure::result("routing", serde_json::json!({
+        "of": rn, "right": sw.0, "harmful": sw.1, "borrowed_percent": sw.2,
+        "held_questions_to_work": sw.3, "held_requests_to_work": sw.4,
+        "rules_right": rr0, "rules_borrowed": br, "borrowed": bn,
+        "median_seconds": costs.get(costs.len() / 2), "slowest_seconds": costs.last()}));
     println!("\n    rules→model 이 틀린 것 (세 번 중 몇 번):");
     for (m, k) in &misses {
         println!("      {k}× {m}");

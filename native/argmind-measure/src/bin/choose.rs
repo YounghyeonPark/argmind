@@ -74,11 +74,15 @@ fn main() {
     println!("    wrong {} | missed {} | disagreed {} across {repeat} runs at temperature 0",
              t.wrong, t.missed, t.disagreed);
     println!("    -> {} of {} correct decisions", t.right + t.declined, rows.len());
+    argmind_measure::result("choose", serde_json::json!({
+        "right": t.right, "answerable": t.answerable, "declined": t.declined,
+        "unanswerable": t.unanswerable, "repeat": repeat,
+        "seconds_a_call": start.elapsed().as_secs_f64() / (rows.len() * repeat).max(1) as f64}));
 
     let counts: BTreeMap<String, usize> =
         loaded.iter().map(|(k, v)| (k.clone(), v.widgets.len())).collect();
     let m = mind_print(&mind).map(|t| format!("-{t}")).unwrap_or_default();
-    let out = dir.join(format!("choosing-rust-{}-s{}{m}-x{repeat}.json",
+    let out = argmind_measure::results_in(&dir).join(format!("choosing-rust-{}-s{}{m}-x{repeat}.json",
                                prompt_tag(), screen_print(&dir.join("screens"))));
     std::fs::write(&out, serde_json::to_string_pretty(&as_json(&rows, &counts)).unwrap()).unwrap();
     println!("\n  every choice -> {}", out.display());

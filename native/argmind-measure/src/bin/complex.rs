@@ -572,6 +572,9 @@ fn main() {
         let m = &model.1;
         println!("      모델 호출: 추론 {}번 {:.0}초 · 추론 없이 {}번 {:.0}초 · 가장 긴 프롬프트 {} 토큰 (컨텍스트 {})",
                  m.reasoned, m.reasoned_s, m.quick, m.quick_s, m.most_prompt, model.0.ctx);
+        argmind_measure::result("complex", serde_json::json!({
+            "model": name, "passed": passed, "runs": runs, "false_done": false_done,
+            "thinking": model.0.think, "seconds_a_task": secs_all / runs.max(1) as f64}));
         if std::env::var("COMPLEX_PLAN").is_ok() {
             println!("    ── 계획, 돌리기 전에 적어둔 대로: {} ──",
                      if passed >= 10 && false_done == 0 { "계획을 둔다" } else { "계획을 두지 않는다" });

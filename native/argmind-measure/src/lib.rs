@@ -33,6 +33,27 @@ use argmind_core::intent::Trigger;
 use argmind_core::mind::{Mind, DIALS, MOST};
 use sha2::{Digest, Sha256};
 
+/// **What a harness found, as one line a program reads.** `--bin release` runs the harnesses and
+/// reads this rather than the sentences printed above it, which change whenever somebody rewords
+/// them — and a line it cannot find is a failed check, never a skipped one.
+pub fn result(harness: &str, found: serde_json::Value) {
+    println!("RESULT {harness} {found}");
+}
+
+/// **Where a harness writes its record**: `measure/`, unless `ARGMIND_RESULTS_INTO` names another
+/// folder. `--bin release` names one, so a release check neither overwrites a committed record
+/// (`choose` and `talk` write over theirs) nor is refused by one (`saying` will not).
+pub fn results_in(measure: &Path) -> PathBuf {
+    match std::env::var_os("ARGMIND_RESULTS_INTO") {
+        Some(d) if !d.is_empty() => {
+            let d = PathBuf::from(d);
+            let _ = fs::create_dir_all(&d);
+            d
+        }
+        _ => measure.to_path_buf(),
+    }
+}
+
 /// Six characters, which is what every fingerprint in this project is.
 pub fn print6(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes)).chars().take(6).collect()

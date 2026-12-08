@@ -243,6 +243,7 @@ fn main() {
         }
         let _ = std::fs::remove_dir_all(&dir);
     }
+    argmind_measure::result("programs", serde_json::json!({"passed": passed, "runs": 4, "control": control}));
     println!("\n  ── 돌리기 전에 적어둔 대로: {passed}/4{} ──",
              if control { " (대조군 — 기준 없음)" } else if passed == 4 { " — 설치된 프로그램으로 된다" } else { " — 보여주지 못했다" });
 }

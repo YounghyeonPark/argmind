@@ -553,6 +553,29 @@ preparing.
   written with CRLF. `.gitattributes` now says LF everywhere and CRLF for those four. A fresh
   clone with `core.autocrlf=true`: **639 passed, 0 failed**, and the headless build 232 and 0.
 
+## Before a release — 2026-12-08
+
+The owner: *배포전에 문제없는지와 성능을 테스트할수 있으면 좋겠음.* `cargo run --release -p
+argmind-measure --bin release` runs the hook's and CI's checks, the release build of the
+application and of the harnesses, and then the harnesses behind this file's numbers on the shipped
+models — `--quick` the conversation's five (`choose`, `talk`, `saying`, `routing`, `tongues`), the
+default adds the work model's (`complex`, `documents`, `programs`). Each harness prints one
+`RESULT <name> {json}` line, and the check holds it to **`measure/release-bars.json`, written before
+the check had run once**, each bar the shipped number loosened by about one noisy run, its reason
+beside it. **A number it cannot read is a failed bar, never a skipped one** (a unit test, broken to
+check). It refuses to run while argmind is running rather than stopping it, runs no `#[ignore]`
+test, and writes `measure/releases/<version>-<commit>-<date>/` — the report, a log a step and every
+harness record, through `ARGMIND_RESULTS_INTO` so the committed records are neither overwritten
+(`choose`, `talk`) nor in the way (`saying` refuses a name it has). **Its first runs found two
+things**: building the harnesses with `--bins` relinked the running checker (the page compile
+touches `ui/dist`), so they are built by name; and **`saying` and `reoffer` had refused to run since
+the redaction of 2026-11-17**, which renamed one screen key in their case lists 32 times without
+moving the case-list print — moved now, the old one kept beside it as `data_print_was`. The quick
+run, its first full read (measured, one run, tree uncommitted): choose 25 of 28 and 7 of 9 at
+0.44 s a call, talk 31 of 34, **saying 7 of 32 leaked — on its bar, against 5 recorded**, 12 of 12
+numbers kept, routing 54 of 55 / 0 harmful / 0.16 s, tongues 66 / 66 / 68 / 68. About 9 minutes of
+models after about 5 of tests and builds.
+
 ## What is NOT built
 
 **It runs on Linux, and there is still no Linux environment** — which sounds contradictory and is

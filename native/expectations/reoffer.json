@@ -1181,7 +1181,8 @@
   "restate": "landed",
   "anew": "landed"
  },
- "data_print": "f8bd6d",
+ "data_print": "09a67e",
+ "data_print_was": "f8bd6d until 2026-12-08: the cases are unchanged; the screen key chrome-remote-desktop---qvb-flfm-dev1 was renamed chrome-remote-desktop---remote-pc by the redaction of 2026-11-17 and this print was not moved with it, so the harness refused to run. Found by --bin release.",
  "remember_turns": 12,
  "no_slot": "(nothing between the widget list and the turn)",
  "k_for_significance": 6,

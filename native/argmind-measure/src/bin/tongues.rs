@@ -235,6 +235,11 @@ fn main() {
         println!("    {code}  맞음 {r}/{n} · 해로운 {h} · 방법 질문이 작업으로 {q}{}", if k == 0 { String::new() }
                  else { format!(" — {}", if pass { "기준 넘음" } else { "기준 못 넘음" }) });
     }
+    argmind_measure::result("tongues", serde_json::json!({
+        "of": n,
+        "languages": TONGUES.iter().enumerate().map(|(k, code)| serde_json::json!({
+            "code": code, "right": worst[k].0, "harmful": worst[k].1, "questions_to_work": worst[k].2}))
+            .collect::<Vec<_>>()}));
     if !costs.is_empty() {
         println!("    모델에게 물은 것 {}번 · 중앙값 {:.2}초, 가장 느린 것 {:.2}초",
                  costs.len(), costs[costs.len() / 2], costs[costs.len() - 1]);

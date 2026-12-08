@@ -120,7 +120,7 @@ fn main() {
                          format!("f{f}"), format!("h{h}")];
     parts.extend(mind_print(&mind));
     parts.push(format!("x{repeat}"));
-    let out = Destination::new(&dir, "saying", &parts);
+    let out = Destination::new(&argmind_measure::results_in(&dir), "saying", &parts);
     if let Err(why) = out.refuse_if_taken() {
         println!("\n  ** {why}");
         std::process::exit(3);
@@ -267,6 +267,8 @@ fn main() {
     for r in &rows {
         *answers.entry(r["answer_counted"].as_str().unwrap()).or_default() += 1;
     }
+    argmind_measure::result("saying", json!({"leaked": leaked, "leak_cases": leak_rows.len(),
+                                             "kept": kept, "control": control.len()}));
     println!("\n  ANSWER SHAPE over all {} cases: {answers:?}", rows.len());
     println!("\n  {} cases, {:.1} min", rows.len(), took / 60.0);
     //: **The caveat is not decoration.** Every number above was produced with no conversation in

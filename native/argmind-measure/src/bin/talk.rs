@@ -100,10 +100,11 @@ fn main() {
     }
     println!("\n  {quiet_total} of {total} conversational turns produced no action ({}%)",
              (100 * quiet_total) / total.max(1));
+    argmind_measure::result("talk", serde_json::json!({"quiet": quiet_total, "turns": total}));
     println!("  the other half of this pair is `choose`, where 28 of 37 goals want one");
 
     let m = mind_print(&mind).map(|t| format!("-{t}")).unwrap_or_default();
-    let out = dir.join(format!("talking-rust-{}-s{}{m}-x{repeat}.json", prompt_tag(),
+    let out = argmind_measure::results_in(&dir).join(format!("talking-rust-{}-s{}{m}-x{repeat}.json", prompt_tag(),
                                screen_print(&dir.join("screens"))));
     std::fs::write(&out, serde_json::to_string_pretty(&serde_json::json!({
         "model": "qwen3:8b", "repeat": repeat, "prompt": prompt_tag(),

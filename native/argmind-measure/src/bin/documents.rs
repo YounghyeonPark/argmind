@@ -615,6 +615,9 @@ fn main() {
         let runs = CASES.len();
         println!("\n    → {passed}/{runs} 통과, 끝났다고 하고 틀린 것 {false_done}, 평균 {:.0}초", secs_all / runs as f64);
         println!("      앞의 열(1–10) {fitted}/10 · 따로 둔 셋(11–13) {held}/3");
+        argmind_measure::result("documents", serde_json::json!({
+            "model": name, "passed": passed, "runs": runs, "false_done": false_done,
+            "seconds_a_task": secs_all / runs.max(1) as f64}));
         let m = &model.1;
         println!("      모델 호출: 추론 {}번 {:.0}초 · 추론 없이 {}번 {:.0}초 · 가장 긴 프롬프트 {} 토큰 (컨텍스트 {})",
                  m.reasoned, m.reasoned_s, m.quick, m.quick_s, m.most_prompt, model.0.ctx);
