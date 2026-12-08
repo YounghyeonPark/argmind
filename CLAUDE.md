@@ -594,6 +594,14 @@ takes `"all": true`, offered **in the refusal and not in the tool's description*
 task's prompt moved; re-run, the model sent it, the test passed, **11 of 12**, the other eleven
 identical. Fitted to that task.
 
+**And what a temperature-0 run is one draw of** (measured 2026-12-09, `COMPLEX_SAMPLE=0.6`, seeds
+1–3, reading written first: *fragile* = passes at 0 and fails 2 of 3 drawn): **32 of 36 passed, 1
+false finish in 36**, against 11 of 12 and 1 at 0. Nine tasks 3 of 3. **The CSV is the fragile
+one** — passed at 0, failed 2 of 3 drawn, one of them the false finish (the excluded order not
+named). **The minutes went the other way: failed at 0, 3 of 3 drawn** — the strict check that
+fails the release is failing an unlucky draw. The bug fix, the test and the split went 2 of 3. n
+= 3 a task, and not how the application runs work, which is at 0.
+
 ## What is NOT built
 
 **It runs on Linux, and there is still no Linux environment** — which sounds contradictory and is
