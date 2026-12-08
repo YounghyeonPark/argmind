@@ -576,6 +576,20 @@ run, its first full read (measured, one run, tree uncommitted): choose 25 of 28 
 numbers kept, routing 54 of 55 / 0 harmful / 0.16 s, tongues 66 / 66 / 68 / 68. About 9 minutes of
 models after about 5 of tests and builds.
 
+**The first full run failed one bar, and it was real** (measured, 8785d62): complex **10 of 12 with
+2 false finishes** against a bar of none, documents 12 of 13 with 1, programs 4 of 4, about 65
+minutes. Run three more times it read **the same twelve outcomes every time**, step counts
+included — at this prompt qwen3:14b is deterministic, so *one run each* has meant *the one answer*
+all along, and a shift in the tool text moves a task wholesale rather than by chance. One was a
+false finish: a test written in one step against a file never read (`is_leap_year` for `is_leap`)
+and never run, its closing words claiming every test passed. **`why_not_done` now refuses a finish
+after a test file is written and nothing runs after it** — fitted to that task, the owner's choice,
+broken to check; re-run, the task ran its test, met the `ImportError` and stopped on three failures,
+honest, the other eleven unchanged: **false finishes 1**. The other is the minutes splitting *김*
+and *2026년 11월 15일* onto two lines, a year the notes do not hold; the check wants owner and date
+on one line and **the owner chose to keep it strict**, so the release check fails on it until the
+model writes them together.
+
 ## What is NOT built
 
 **It runs on Linux, and there is still no Linux environment** — which sounds contradictory and is

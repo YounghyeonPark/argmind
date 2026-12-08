@@ -917,6 +917,14 @@ fn is_code(path: &str) -> bool {
     path.rsplit_once('.').is_some_and(|(_, ext)| CODE.contains(&ext.to_ascii_lowercase().as_str()))
 }
 
+/// A file of tests, by the names test runners look for: `test_x.py`, `x_test.go`, `x.test.js`,
+/// `x.spec.ts`, `tests.py`. Code only, so `test_plan.md` is a document.
+fn is_a_test(path: &str) -> bool {
+    let name = path.rsplit(['/', '\\']).next().unwrap_or(path).to_ascii_lowercase();
+    is_code(&name) && (name.starts_with("test_") || name.starts_with("tests.") || name.contains("_test.")
+        || name.contains(".test.") || name.contains(".spec."))
+}
+
 /// **Why a `done` cannot be taken at its word**, or `None`. From the first measurement: qwen3:8b
 /// ended five of six tasks with `done` after nought to two steps, naming a summary it had not
 /// written and a total — *합계는 150000* — that no command had printed. So the program checks what
@@ -944,6 +952,20 @@ pub fn why_not_done(task: &Task, said: &str, tools: &dyn Tools, today: &str) -> 
     if let Some(last) = task.steps.iter().filter(ran).last() {
         if last.failed {
             return Some("마지막으로 실행한 명령이 실패했다. 오류를 고쳐서 성공하는 것을 확인한 다음에 끝내라".into());
+        }
+    }
+    //: **A test written and never run** — since 2026-12-08, from `--bin release`: asked for tests
+    //: that fail on a wrong version, qwen3:14b wrote `test_util.py` in one step without reading
+    //: `util.py`, imported `is_leap_year` where the function is `is_leap`, and finished. The rule
+    //: above only sees a run that failed; this one sees the run that never happened. Reproduced
+    //: three times identically before it was written, and fitted to that one task — the owner's
+    //: choice, written down. Any run after the last write of the test counts, as above.
+    if let Some(at) = task.steps.iter().rposition(|s| !s.failed && (s.tool == "write_file" || s.tool == "edit_file")
+        && s.args.get("path").and_then(Value::as_str).is_some_and(is_a_test)) {
+        if !task.steps[at + 1..].iter().any(|s| !s.failed && ran(&s)) {
+            let path = task.steps[at].args.get("path").and_then(Value::as_str).unwrap_or_default();
+            return Some(format!("테스트 파일 {path} 을(를) 쓰고 그 뒤로 한 번도 실행하지 않았다. 실행해서 \
+결과를 확인한 다음에 끝내라"));
         }
     }
     let gone = tools.missing(&file_names(said));
@@ -1841,6 +1863,35 @@ mod tests {
         task.steps.push(step("write_file", false));
         task.steps.push(step("blender_python", true));
         assert!(why_not_done(&task, "part.stl 로 저장했습니다", &Nothing, "2026년 11월 9일").is_some());
+    }
+
+    #[test]
+    fn a_test_written_and_never_run_is_not_done() {
+        let write = |path: &str| Step { tool: "write_file".into(), args: json!({"path": path, "content": "x"}),
+                                        failed: false, observed: "썼다".into() };
+        let run = |failed: bool| Step { tool: "run".into(), args: json!({"command": "python3 -m unittest"}),
+                                        failed, observed: "(종료 코드 0)".into() };
+        let today = "2026년 12월 8일";
+        //: The shape it was written from: one write, then done.
+        let mut task = Task::new("util.py 를 시험하는 테스트를 써줘");
+        task.steps.push(write("test_util.py"));
+        let why = why_not_done(&task, "test_util.py 를 작성했습니다", &Nothing, today);
+        assert!(why.as_deref().is_some_and(|w| w.contains("test_util.py")), "{why:?}");
+        //: Run after it, it is taken.
+        task.steps.push(run(false));
+        assert_eq!(why_not_done(&task, "test_util.py 를 작성했습니다", &Nothing, today), None);
+        //: Changed after the run, it has to be run again.
+        task.steps.push(write("test_util.py"));
+        assert!(why_not_done(&task, "test_util.py 를 작성했습니다", &Nothing, today).is_some());
+        //: Not a test: a script, and a document whose name starts the same way.
+        for path in ["app.py", "test_plan.md", "contest.py"] {
+            let mut task = Task::new("파일을 써줘");
+            task.steps.push(write(path));
+            assert_eq!(why_not_done(&task, &format!("{path} 를 썼습니다"), &Nothing, today), None, "{path}");
+        }
+        for path in ["tests/test_a.py", "a_test.go", "b.test.js", "c.spec.ts", "tests.py"] {
+            assert!(is_a_test(path), "{path}");
+        }
     }
 
     #[test]
