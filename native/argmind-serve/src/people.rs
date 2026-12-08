@@ -43,7 +43,7 @@ use std::path::PathBuf;
 /// **OpenCV's own number for SFace**, kept in `argmind_core::recognise` so the harness that measures
 /// the roster's rule and the roster run the same one. Re-exported here where it was always read.
 pub use argmind_core::recognise::ALIKE_ENOUGH;
-use argmind_core::recognise::{alike, best, Newcomer};
+use argmind_core::recognise::{best, Newcomer};
 
 /// **How many people argmind will ever hold.** Chosen, not measured, and low on purpose — see the
 /// module note. Past this nothing new is enrolled and the caller is told.
@@ -335,6 +335,7 @@ fn escape(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use argmind_core::recognise::alike;
 
     /// A print that is `PRINT_LENGTH` long and points somewhere particular.
     ///

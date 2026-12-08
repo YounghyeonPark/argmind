@@ -1,0 +1,1682 @@
+warning: unused import: `Touch`
+  --> argmind-serve\src\app.rs:58:53
+   |
+58 | use crate::platform::{self, Did, Ear, Mouth, Sight, Touch, Watching};
+   |                                                     ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alike`
+  --> argmind-serve\src\people.rs:46:31
+   |
+46 | use argmind_core::recognise::{alike, best, Newcomer};
+   |                               ^^^^^
+
+warning: variable `unreadable` is assigned to, but never used
+   --> argmind-serve\src\platform.rs:318:13
+    |
+318 |         let mut unreadable = 0u32;
+    |             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_unreadable` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:386:49
+    |
+386 |                                         None => unreadable += 1,
+    |                                                 ^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+414 |                 unreadable = 0;
+    |                 -------------- `unreadable` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:414:17
+    |
+414 |                 unreadable = 0;
+    |                 ^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+444 |             unreadable = 0;
+    |             -------------- `unreadable` is overwritten here before the previous value is read
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:444:13
+    |
+444 |             unreadable = 0;
+    |             ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `argmind-serve` (lib) generated 6 warnings (run `cargo fix --lib -p argmind-serve` to apply 2 suggestions)
+warning: `argmind-serve` (lib test) generated 5 warnings (5 duplicates)
+warning: unused import: `Route`
+  --> argmind-measure\src\bin\routing.rs:76:38
+   |
+76 | use argmind_serve::route::{by_rules, Route};
+   |                                      ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `argmind-measure` (bin "routing") generated 1 warning (run `cargo fix --bin "routing" -p argmind-measure` to apply 1 suggestion)
+warning: `argmind-measure` (bin "routing" test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src\lib.rs (native\target\debug\build\argmind-core/41025603952bef91\out\argmind_core-41025603952bef91.exe)
+
+running 73 tests
+test converse::tests::a_garbled_request_is_not_a_request ... ok
+test converse::tests::a_reply_that_asks_holds_its_action ... ok
+test converse::tests::a_go_ahead_answers_the_offer_before_it ... ok
+test errand::tests::a_question_about_now_wants_the_web_even_when_the_check_says_knowledge ... ok
+test errand::tests::a_conclusion_claiming_an_act_is_not_done ... ok
+test errand::tests::a_misread_kind_thinks_and_a_silent_c_gets_the_programs_question ... ok
+test errand::tests::a_question_about_now_is_offered_a_lookup_and_one_about_the_screen_is_not ... ok
+test errand::tests::a_thought_claiming_an_act_is_dropped_and_counted ... ok
+test errand::tests::a_new_thought_is_kept_and_a_restatement_is_not ... ok
+test errand::tests::the_first_step_is_a_preflight_and_its_answer_decides_the_start ... ok
+test errand::tests::an_answer_after_the_cap_is_heard_rather_than_capped_again ... ok
+test errand::tests::an_errand_that_arrives_already_read_does_not_stop_at_the_check ... ok
+test errand::tests::the_think_prompt_has_no_state_and_no_action ... ok
+test errand::tests::needing_the_outside_world_stops_it_in_the_programs_words ... ok
+test errand::tests::a_web_errand_stops_without_a_browser_and_carries_on_with_what_was_read ... ok
+test errand::tests::prose_around_the_object_is_tolerated ... ok
+test errand::tests::something_only_the_person_knows_is_asked_before_starting ... ok
+test recognise::tests::a_known_face_clears_what_was_held ... ok
+test pursuit::tests::the_prompt_carries_the_goal_the_record_and_the_folder ... ok
+test errand::tests::after_enough_thoughts_the_program_makes_it_conclude ... ok
+test errand::tests::an_answer_from_the_person_resumes_thinking_and_is_marked_as_theirs ... ok
+test errand::tests::today_is_counted_from_the_epoch_correctly ... ok
+test rule::tests::an_app_matches_by_part_of_the_title_ignoring_case ... ok
+test errand::tests::what_was_read_is_cut_not_rewritten ... ok
+test errand::tests::what_the_person_said_stands_apart_and_only_when_said ... ok
+test recognise::tests::frames_that_disagree_never_enrol ... ok
+test errand::tests::stalling_concludes_rather_than_spinning ... ok
+test recognise::tests::the_strongest_match_wins_and_the_threshold_holds ... ok
+test recognise::tests::one_frame_is_not_enough_to_become_somebody ... ok
+test recognise::tests::two_agreeing_frames_too_far_apart_are_not_joined ... ok
+test pursuit::tests::a_request_is_read_and_a_repeat_or_an_act_in_their_name_is_refused ... ok
+test recognise::tests::two_frames_that_agree_become_one_person_at_their_mean ... ok
+test errand::tests::the_file_round_trips_and_a_bad_row_loses_only_itself ... ok
+test errand::tests::the_cap_hands_it_back_if_the_phases_do_not ... ok
+test rule::tests::no_rules_is_today ... ok
+test pursuit::tests::a_record_line_reads_back_as_it_was_written ... ok
+test rule::tests::the_file_round_trips_and_a_bad_row_loses_only_itself ... ok
+test errand::tests::nothing_read_means_the_prompt_is_what_it_was ... ok
+test rule::tests::the_sentence_names_the_app_or_says_everywhere ... ok
+test rule::tests::lines_from_the_page_read_or_say_why_not ... ok
+test rule::tests::the_stricter_rule_wins_in_either_order ... ok
+test task::tests::a_count_is_a_number_with_a_counting_word ... ok
+test task::tests::a_count_nobody_printed_is_not_taken ... ok
+test task::tests::a_failed_command_is_undone_by_a_program_that_ran_after_it ... ok
+test task::tests::a_drawings_namespace_is_not_an_invented_number ... ok
+test task::tests::a_failed_last_run_refuses_the_finish ... ok
+test task::tests::a_finish_the_last_look_contradicts_is_refused ... ok
+test task::tests::a_done_is_checked_against_the_record ... ok
+test task::tests::a_cut_result_copied_into_a_call_is_refused_and_not_run ... ok
+test task::tests::a_cut_result_copied_without_its_marker_is_refused_too ... ok
+test task::tests::a_press_names_what_the_last_look_showed_and_nothing_else ... ok
+test task::tests::a_plan_that_does_not_read_is_no_plan ... ok
+test task::tests::a_question_about_how_is_not_a_request ... ok
+test task::tests::a_plan_holds_the_finish_until_each_item_is_quoted ... ok
+test task::tests::a_long_page_list_is_ended_inside_the_record_and_its_tail_has_no_numbers ... ok
+test task::tests::a_reply_promising_work_a_turn_cannot_do_is_the_seam ... ok
+test task::tests::a_sparing_task_reasons_first_after_a_failure_and_before_it_ends ... ok
+test task::tests::a_tool_named_as_the_key_is_a_call ... ok
+test task::tests::a_task_runs_tools_and_ends_on_done_with_the_record_in_the_prompt ... ok
+test task::tests::names_and_numbers_are_read_the_narrow_way ... ok
+test task::tests::the_person_is_asked_at_most_twice ... ok
+test task::tests::an_item_taken_out_goes_to_the_person_with_its_reason ... ok
+test task::tests::the_screen_is_listed_last_and_opened_only_when_asked_twice_or_after_code ... ok
+test task::tests::the_first_model_step_reasons_even_after_the_program_read_first ... ok
+test task::tests::long_output_keeps_its_end ... ok
+test task::tests::the_program_stops_failures_circles_unknown_tools_and_long_tasks ... ok
+test task::tests::the_work_screen_named_is_work ... ok
+test task::tests::what_the_request_names_is_read_before_the_first_step ... ok
+test tongue::tests::a_language_s_words_are_read_only_in_that_language ... ok
+test task::tests::work_is_told_from_a_turn_by_its_words ... ok
+test tongue::tests::stopping_in_four_languages ... ok
+test tongue::tests::words_are_whole_and_stems_start_words ... ok
+test tongue::tests::the_language_said_back_needs_enough_to_go_on ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\context.rs (native\target\debug\build\argmind-core/5f4655c9b9938d02\out\context-5f4655c9b9938d02.exe)
+
+running 4 tests
+test the_estimate_overestimates_the_measured_samples ... ok
+test with_room_to_spare_it_holds_more_than_twelve_turns ... ok
+test the_file_reads_back_and_a_broken_line_loses_only_itself ... ok
+test more_room_holds_more_turns_and_never_part_of_one ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\duplicates.rs (native\target\debug\build\argmind-core/59f2a4c94be2efae\out\duplicates-59f2a4c94be2efae.exe)
+
+running 12 tests
+test a_chosen_index_does_nothing_when_the_name_resolves_to_one_thing ... ok
+test a_single_match_is_untouched_by_any_of_this ... ok
+test an_answer_the_screen_outran_is_refused_rather_than_reinterpreted ... ok
+test nothing_seen_before_is_not_an_anchor ... ok
+test one_before_and_several_now_is_a_thing_that_moved_and_it_still_resolves ... ok
+test an_index_past_the_end_is_refused_even_when_the_count_agrees ... ok
+test two_buttons_of_one_name_are_several_rather_than_one_of_them ... ok
+test the_click_is_refused_and_counted_apart_from_a_vanishing ... ok
+test the_copy_a_person_named_is_the_one_pressed ... ok
+test the_order_carried_out_is_the_order_the_eyes_gave ... ok
+test the_role_is_still_what_rescues_the_font_trap ... ok
+test only_drops_the_other_two_cases_and_a_caller_has_to_say_so ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\equivalence.rs (native\target\debug\build\argmind-core/b5a5121af0c36efc\out\equivalence-b5a5121af0c36efc.exe)
+
+running 4 tests
+test the_prompt_hashes_to_the_shipped_tag ... ok
+test the_history_the_window_and_the_resolution_match ... ok
+test a_whole_turn_produces_the_same_everything ... ok
+test the_scanner_finds_the_same_object ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\inside.rs (native\target\debug\build\argmind-core/0be5af2af5e3dc50\out\inside-0be5af2af5e3dc50.exe)
+
+running 9 tests
+test the_history_says_where_and_what_and_never_the_point ... ok
+test a_container_that_is_gone_is_refused_like_any_click ... ok
+test hands_that_never_said_they_can_point_press_nothing ... ok
+test a_point_cannot_leave_the_container ... ok
+test nothing_claims_the_screen_moved ... ok
+test two_containers_of_one_name_are_refused_unless_a_person_said_which ... ok
+test a_refused_point_stops_the_steps_after_it ... ok
+test an_effect_without_a_point_is_pressed_as_it_always_was ... ok
+test the_point_is_placed_in_the_containers_rectangle_as_it_is_now ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\language.rs (native\target\debug\build\argmind-core/4b3fd71dbada7021\out\language-4b3fd71dbada7021.exe)
+
+running 8 tests
+test the_script_decides_and_the_screens_labels_do_not ... ok
+test a_reply_already_in_the_language_is_asked_once ... ok
+test a_korean_reply_with_japanese_set_is_rewritten_and_keeps_its_click ... ok
+test with_no_language_set_nothing_is_rewritten ... ok
+test offers_in_japanese_and_chinese_are_offers ... ok
+test work_s_words_are_rewritten_only_when_they_must_be_and_keep_their_facts ... ok
+test a_rewrite_that_fails_leaves_the_models_own_words ... ok
+test a_parrot_or_silence_is_not_rewritten ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mind.rs (native\target\debug\build\argmind-core/d1f3ad31de0bed36\out\mind-d1f3ad31de0bed36.exe)
+
+running 10 tests
+test kept_sentences_render_under_the_label_the_goal_once_had ... ok
+test a_mind_nobody_touched_says_nothing_at_all ... ok
+test an_unknown_dial_is_ignored_and_an_impossible_number_is_clamped ... ok
+test turning_a_dial_up_and_down_again_restores_the_prompt_exactly ... ok
+test a_request_to_remember_is_read_by_the_program ... ok
+test a_correction_is_offered_and_small_talk_is_not ... ok
+test whatever_is_set_the_line_ends_by_saying_it_is_not_a_reason_to_speak ... ok
+test the_goal_is_never_shown_to_a_turn ... ok
+test a_dial_left_alone_is_not_mentioned ... ok
+test every_dial_on_its_own_changes_what_the_model_is_sent ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\parroting.rs (native\target\debug\build\argmind-core/f15f2ab55cfc0750\out\parroting-f15f2ab55cfc0750.exe)
+
+running 11 tests
+test a_remark_with_almost_nothing_of_its_own_is_left_alone ... ok
+test an_answer_that_is_exactly_what_was_said_is_left_alone ... ok
+test it_is_not_a_korean_rule ... ok
+test a_sentence_that_merely_starts_with_their_words_survives ... ok
+test an_empty_or_shorter_reply_is_never_a_parrot ... ok
+test read_reply_reports_the_mirror_and_keeps_the_words ... ok
+test the_overlap_separates_the_two_cases_with_room ... ok
+test something_new_about_a_new_window_is_not_suppressed ... ok
+test the_three_turns_that_started_this_are_caught ... ok
+test the_repetition_rule_is_not_a_korean_rule ... ok
+test the_same_remark_about_a_different_window_is_caught ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\secrets.rs (native\target\debug\build\argmind-core/4e376a1f2d0a1a7d\out\secrets-4e376a1f2d0a1a7d.exe)
+
+running 2 tests
+test typing_anywhere_else_is_untouched ... ok
+test typing_into_a_password_field_is_refused_and_counted ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\steps.rs (native\target\debug\build\argmind-core/be0d282c868eefd4\out\steps-be0d282c868eefd4.exe)
+
+running 5 tests
+test a_click_on_something_gone_stops_the_typing_after_it ... ok
+test a_click_the_hands_say_did_not_land_is_not_done_and_stops_the_rest ... ok
+test everything_runs_when_nothing_fails ... ok
+test no_field_means_no_typing_and_no_enter ... ok
+test hands_that_cannot_tell_change_nothing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\stops.rs (native\target\debug\build\argmind-core/9987fa33b4e4b0e0\out\stops-9987fa33b4e4b0e0.exe)
+
+running 4 tests
+test the_corpus_actually_exercises_both_stops ... ok
+test the_answered_stop_alone_does_what_the_golden_says ... ok
+test with_the_stops_off_it_reproduces_the_live_call ... ok
+test the_shipped_stops_do_what_the_golden_says ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\sureness.rs (native\target\debug\build\argmind-core/c71dda9644fd793a\out\sureness-c71dda9644fd793a.exe)
+
+running 2 tests
+test no_action_is_no_sureness ... ok
+test the_action_is_the_tokens_after_do ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\thinking.rs (native\target\debug\build\argmind-core/de71c6b9ea032cfb\out\thinking-de71c6b9ea032cfb.exe)
+
+running 16 tests
+test a_belief_that_comes_back_unchanged_is_counted_as_held ... ok
+test a_judgement_that_goes_unoffered_is_counted ... ok
+test a_blank_note_puts_nothing_in_the_prompt ... ok
+test a_judgement_that_names_nothing_real_is_nothing ... ok
+test a_field_with_nothing_in_it_is_not_printed ... ok
+test a_judgement_becomes_worth_raising_only_after_it_has_stood_a_while ... ok
+test a_judgement_needs_an_event_and_the_reader_enforces_it ... ok
+test a_standing_judgement_survives_a_quiet_look_and_counts_it ... ok
+test an_unusable_reply_does_not_clear_what_was_already_there ... ok
+test every_field_of_a_note_reaches_the_prompt ... ok
+test nothing_worth_doing_is_a_complete_answer ... ok
+test revising_replaces_what_was_there_and_counts_once ... ok
+test the_question_ties_an_empty_judgement_to_nothing_having_happened ... ok
+test the_thinking_question_asks_for_no_speech_and_no_action ... ok
+test what_changed_reports_events_and_says_nothing_when_nothing_happened ... ok
+test what_it_did_comes_from_the_record_and_holds_only_actions ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tongues.rs (native\target\debug\build\argmind-core/21c324eb91c930b5\out\tongues-21c324eb91c930b5.exe)
+
+running 6 tests
+test a_bare_yes_in_each_language_and_a_request_that_starts_with_one ... ok
+test a_preference_is_offered_in_its_own_language_only ... ok
+test remembering_is_read_in_four_languages_and_kept_in_the_person_s_words ... ok
+test a_question_about_how_is_not_a_request ... ok
+test a_question_about_now_is_looked_up_and_one_about_you_is_not ... ok
+test work_is_a_thing_and_a_doing_in_each_language ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\watch.rs (native\target\debug\build\argmind-core/5e58bbd23b3e5f6c\out\watch-5e58bbd23b3e5f6c.exe)
+
+running 5 tests
+test a_name_is_quoted_the_way_python_quotes_it ... ok
+test a_watch_will_not_fire_again_inside_its_floor ... ok
+test the_first_look_reports_nothing_rather_than_the_whole_desktop ... ok
+test what_a_watch_produces_was_never_asked_for ... ok
+test every_watch_says_what_the_python_says ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-browser/045934e0f6894931\out\argmind_env_browser-045934e0f6894931.exe)
+
+running 3 tests
+test fares::the_program_builds_the_search_and_refuses_what_it_cannot_read ... ok
+test fares::results_start_after_the_form_and_a_price_ends_an_entry ... ok
+test made::what_a_task_wrote_is_shown_as_text_and_never_run ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\pane.rs (native\target\debug\build\argmind-env-browser/b7087f7e876b320e\out\pane-b7087f7e876b320e.exe)
+
+running 8 tests
+test keys_are_named_and_enter_carries_its_character ... ok
+test only_named_pressable_things_on_screen_are_listed_in_css_pixels ... ok
+test the_window_a_rule_sees_is_the_title_and_the_host ... ok
+test a_click_that_reaches_its_target_is_sent_at_the_centre_in_css_pixels ... ok
+test a_covered_target_is_refused_and_nothing_is_pressed ... ok
+test a_widget_from_an_older_reading_is_not_guessed_at ... ok
+test dry_hands_check_and_send_nothing ... ok
+test typing_goes_to_the_page_and_a_password_field_is_read_as_one ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-face/28aa0e42aa24f327\out\argmind_env_face-28aa0e42aa24f327.exe)
+
+running 15 tests
+test tests::a_nose_between_the_eyes_is_facing_the_camera ... ok
+test tests::a_nose_over_one_eye_is_turned ... ok
+test tests::bilinear_sampling_lands_between_pixels ... ok
+test tests::one_wild_sample_does_not_decide_a_window ... ok
+test tests::head_on_is_not_bounded_and_the_test_says_so ... ok
+test tests::the_threshold_clears_both_measured_arms ... ok
+test tests::the_middle_it_reports_is_the_one_it_judged_on ... ok
+test tests::a_window_of_the_measured_medians_lands_where_it_should ... ok
+test tests::the_nose_halfway_down_is_level ... ok
+test tests::alike_is_one_with_itself_and_refuses_a_mismatch ... ok
+test tests::nothing_readable_is_a_third_answer_and_not_a_vote_for_turned ... ok
+test tests::overlapping_boxes_collapse_to_the_stronger_one ... ok
+test tests::eyes_on_top_of_each_other_is_refused_rather_than_answered ... ok
+test tests::the_sign_does_not_matter_only_the_distance ... ok
+test tests::the_recogniser_is_handed_red_first ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-linux/a5192c24f4814006\out\argmind_env_linux-a5192c24f4814006.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-mcp/e405ece44a7e44d8\out\argmind_env_mcp-e405ece44a7e44d8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\servers.rs (native\target\debug\build\argmind-env-mcp/38cf64508e38e4ca\out\servers-38cf64508e38e4ca.exe)
+
+running 3 tests
+test none_configured_is_nothing ... ok
+test a_server_that_is_not_there_is_a_sentence_and_not_a_panic ... ok
+test a_configured_server_is_started_listed_called_and_stopped ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-none/23a7fc3abc2b049e\out\argmind_env_none-23a7fc3abc2b049e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-ollama/b48a07b33c0e804e\out\argmind_env_ollama-b48a07b33c0e804e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\ask.rs (native\target\debug\build\argmind-env-ollama/e915503844f37aca\out\ask-e915503844f37aca.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\manage.rs (native\target\debug\build\argmind-env-ollama/70ded01356b037e2\out\manage-70ded01356b037e2.exe)
+
+running 4 tests
+test a_partial_layer_is_a_partial_percentage ... ok
+test the_progress_of_a_real_pull_is_read_the_way_it_arrives ... ok
+test a_line_that_is_not_progress_is_not_progress ... ok
+test every_model_name_comes_out_of_the_tags_body ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\wire.rs (native\target\debug\build\argmind-env-ollama/f0375127e6cd4812\out\wire-f0375127e6cd4812.exe)
+
+running 4 tests
+test python_escaping_handles_the_awkward_characters ... ok
+test the_dechunker_does_not_confuse_chunks_with_lines ... ok
+test layers_on_the_card_are_sent_only_when_set ... ok
+test the_request_body_is_what_python_sends ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-qwentts/0654cce0a03712f8\out\argmind_env_qwentts-0654cce0a03712f8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\seeded.rs (native\target\debug\build\argmind-env-qwentts/d777db6d11a66d2f\out\seeded-d777db6d11a66d2f.exe)
+
+running 5 tests
+test every_body_says_who_is_speaking ... ok
+test awkward_text_still_makes_one_json_object ... ok
+test minus_one_is_the_servers_word_for_random ... ok
+test nothing_else_writes_a_request_body ... ok
+test a_reference_recording_survives_being_encoded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\wav.rs (native\target\debug\build\argmind-env-qwentts/04866a104c9040d5\out\wav-04866a104c9040d5.exe)
+
+running 6 tests
+test the_rate_is_whatever_the_header_says ... ok
+test what_the_agent_says_survives_being_put_in_json ... ok
+test a_plain_mono_answer_comes_back_as_samples_and_its_rate ... ok
+test anything_that_is_not_a_wav_is_refused ... ok
+test a_list_chunk_before_the_data_is_stepped_over ... ok
+test two_channels_become_one_rather_than_twice_as_many_samples ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-whisper/5ec1586532d6abfe\out\argmind_env_whisper-5ec1586532d6abfe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\guard.rs (native\target\debug\build\argmind-env-whisper/df47f7dfc6fcbe08\out\guard-df47f7dfc6fcbe08.exe)
+
+running 6 tests
+test the_window_is_counted_in_characters ... ok
+test the_constants_are_the_ones_that_were_measured ... ok
+test a_short_repetition_survives_because_it_is_short ... ok
+test no_string_that_had_to_survive_is_rejected ... ok
+test the_guard_catches_the_loops_and_claims_nothing_else ... ok
+test the_two_guards_agree_on_every_recorded_string ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\wire.rs (native\target\debug\build\argmind-env-whisper/c166befcea54fcff\out\wire-c166befcea54fcff.exe)
+
+running 5 tests
+test a_sample_outside_the_range_does_not_wrap_into_a_click ... ok
+test a_transcript_comes_back_out_of_the_answer ... ok
+test a_wav_header_describes_the_audio_that_follows_it ... ok
+test half_an_answer_is_refused_rather_than_returned ... ok
+test the_multipart_body_carries_the_audio_and_its_fields ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-env-windows/1101945b19fa33bc\out\argmind_env_windows-1101945b19fa33bc.exe)
+
+running 32 tests
+test addressed::tests::a_key_message_carries_what_a_real_key_does ... ok
+test addressed::tests::a_point_left_of_the_window_stays_negative ... ok
+test apart::tests::an_argument_is_quoted_as_command_line_to_argv_reads_it ... ok
+test addressed::tests::each_button_has_its_own_messages_and_an_unknown_one_none ... ok
+test picture::tests::a_part_is_cut_on_screen_pixels_and_clipped_to_the_window ... ok
+test launch::passing_through::the_taskbar_and_the_desktop_are_passed_through ... ok
+test screen::tests::a_picture_is_made_narrower_by_averaging_and_written_as_a_bmp ... ok
+test screen::tests::a_button_that_copies_or_cuts_is_known_by_its_words ... ok
+test workspace::tests::making_a_sandbox_under_another_name_and_removing_it ... ignored
+test workspace::tests::a_document_is_known_by_its_extension ... ok
+test programs::tests::a_gone_operator_is_answered_with_its_replacement ... ok
+test launch::passing_through::a_real_application_is_never_passed_through ... ok
+test screen::tests::the_program_a_command_line_starts_is_read ... ok
+test programs::tests::an_argument_naming_a_place_outside_the_folder_is_refused ... ok
+test programs::tests::only_what_is_installed_is_listed ... ok
+test picture::tests::the_point_is_ringed_where_it_was_chosen_and_nothing_else_is_touched ... ok
+test picture::tests::no_window_is_no_picture ... ok
+test workspace::tests::a_distro_is_listed_by_its_whole_name ... ok
+test workspace::tests::the_setup_writes_the_settings_and_leaves_recommends_out ... ok
+test clock::tests::the_offset_is_a_real_time_zone ... ok
+test picture::tests::a_two_by_two_png_is_what_the_measured_encoder_writes ... ok
+test workspace::tests::a_sandbox_checks_out_only_on_all_four_facts ... ok
+test picture::tests::a_small_part_is_enlarged_to_the_width_asked ... ok
+test workspace::tests::text_is_not_written_into_a_document ... ok
+test programs::tests::an_exported_stl_is_measured_from_the_file ... ok
+test programs::tests::the_newest_version_is_found_by_its_numbers ... ok
+test programs::tests::code_given_inline_is_saved_and_named_back ... ok
+test screen::tests::a_launcher_and_a_program_already_running_are_refused_before_anything_starts ... ok
+test picture::tests::a_marked_picture_is_a_png_no_wider_than_asked ... ok
+test apart::tests::input_the_environment_an_exit_code_and_a_time_limit_still_work ... ok
+test apart::tests::a_command_cannot_write_the_persons_clipboard ... ok
+test apart::tests::a_window_a_command_opens_never_reaches_this_desktop_and_ends_with_the_command ... ok
+
+test result: ok. 31 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.49s
+
+     Running unittests src\bin\dump.rs (native\target\debug\build\argmind-env-windows/3467ab854cd118b1\out\dump-3467ab854cd118b1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\speak.rs (native\target\debug\build\argmind-env-windows/0611ec0eddfce525\out\speak-0611ec0eddfce525.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\addressed.rs (native\target\debug\build\argmind-env-windows/76313666dc120b53\out\addressed-76313666dc120b53.exe)
+
+running 2 tests
+test hands_that_may_not_send_input_refuse_rather_than_send_it ... ok
+test what_no_pattern_takes_reaches_the_window_and_never_the_persons_input ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.54s
+
+     Running tests\attending.rs (native\target\debug\build\argmind-env-windows/e18549beef20628f\out\attending-e18549beef20628f.exe)
+
+running 7 tests
+test a_first_run_attends_nothing_rather_than_itself ... ok
+test nothing_in_front_is_not_recorded_as_a_window ... ok
+test several_windows_of_ours_are_still_nothing ... ok
+test a_window_returning_to_the_front_moves_rather_than_repeats ... ok
+test the_window_in_front_is_the_answer_whenever_it_is_not_ours ... ok
+test our_own_window_in_front_reads_the_one_behind_it ... ok
+test the_history_does_not_grow_without_end ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\camera.rs (native\target\debug\build\argmind-env-windows/0ea7084f0e68bd02\out\camera-0ea7084f0e68bd02.exe)
+
+running 11 tests
+test a_single_quiet_frame_does_not_settle_a_drifting_camera ... ok
+test settling_is_above_the_quiet_room_and_below_the_drift ... ok
+test a_difference_is_a_number_and_never_a_place ... ok
+test the_movement_floor_is_inside_the_measured_gap ... ok
+test the_limit_outlasts_the_settling_it_was_measured_against ... ok
+test two_frames_that_are_not_the_same_size_differ_by_nothing ... ok
+test the_stride_is_read_rather_than_assumed ... ok
+test the_channels_are_not_weighted_equally ... ok
+test a_block_is_averaged_rather_than_sampled ... ok
+test a_flat_frame_reduces_to_a_flat_field ... ok
+test an_empty_buffer_reduces_without_falling_over ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\cover.rs (native\target\debug\build\argmind-env-windows/9e7dbefab4254911\out\cover-9e7dbefab4254911.exe)
+
+running 4 tests
+test the_ordinary_reach_refuses_a_point_the_cover_took ... ok
+test a_tiny_rectangle_is_widened_to_something_that_covers ... ok
+test the_window_under_the_point_is_the_cover ... ok
+test standing_aside_drops_topmost_and_coming_back_takes_it_again ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\hands.rs (native\target\debug\build\argmind-env-windows/e16ae634f979f52a\out\hands-e16ae634f979f52a.exe)
+
+running 14 tests
+test a_harness_may_also_touch_the_cover_it_made_itself ... ok
+test an_unknown_button_is_refused_rather_than_treated_as_a_left_click ... ok
+test clicking_patterns_do_not_turn_typing_patterns_on ... ok
+test an_unnamed_key_is_refused_with_the_list ... ok
+test control_patterns_are_off_until_a_harness_asks_for_them ... ok
+test a_partial_delivery_is_a_failure ... ok
+test the_shipped_hands_use_patterns_for_both_hands ... ok
+test a_harness_may_only_touch_the_process_it_started ... ok
+test a_click_aims_one_type_and_then_stops ... ok
+test an_untouched_box_is_blank_and_a_used_one_is_not ... ok
+test text_is_measured_in_the_units_the_api_sends ... ok
+test a_click_that_would_land_elsewhere_is_counted_as_elsewhere ... ok
+test hands_are_dry_until_they_are_armed ... ok
+test the_pattern_arm_and_the_click_arm_are_separate_tallies ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\loudspeaker.rs (native\target\debug\build\argmind-env-windows/69fd313da684cca3\out\loudspeaker-69fd313da684cca3.exe)
+
+running 9 tests
+test an_empty_or_impossible_request_is_empty_rather_than_a_panic ... ok
+test nothing_is_speaking_until_something_is_played ... ok
+test the_buffer_is_short_enough_that_a_stop_is_not_heard_as_late ... ok
+test stopping_silence_counts_nothing ... ok
+test what_goes_in_comes_out_at_the_same_level ... ok
+test a_higher_device_rate_means_more_samples_not_fewer ... ok
+test a_source_at_another_rate_is_stretched_by_its_own_ratio ... ok
+test a_second_at_24k_is_a_second_at_48k ... ok
+test mono_is_spread_across_the_channels ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\microphone.rs (native\target\debug\build\argmind-env-windows/8d59944ad28ca402\out\microphone-8d59944ad28ca402.exe)
+
+running 7 tests
+test a_microphone_that_never_opened_produces_nothing_rather_than_failing ... ok
+test a_headset_that_speaks_on_one_channel_is_still_heard ... ok
+test a_tap_on_the_key_is_not_an_utterance ... ok
+test integer_samples_land_inside_the_range ... ok
+test loudness_is_measured_and_not_yet_a_threshold ... ok
+test resampling_keeps_the_signal_rather_than_scrambling_it ... ok
+test a_second_of_audio_is_still_a_second_afterwards ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\secret.rs (native\target\debug\build\argmind-env-windows/8d37604932ab9441\out\secret-8d37604932ab9441.exe)
+
+running 5 tests
+test a_text_edit_with_no_value_takes_text_and_what_offers_neither_does_not ... ok
+test the_time_since_input_is_a_sensible_number ... ok
+test all_of_it_selected_is_whole_and_a_caret_or_a_part_is_not ... ok
+test an_edit_takes_text_and_a_button_and_a_read_only_box_do_not ... ok
+test a_password_box_says_so_and_an_ordinary_one_does_not ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\speaker.rs (native\target\debug\build\argmind-env-windows/d6a4cae78e7ea17c\out\speaker-d6a4cae78e7ea17c.exe)
+
+running 4 tests
+test all_five_hangul_blocks_count ... ok
+test any_hangul_at_all_picks_the_korean_voice ... ok
+test nothing_that_is_not_hangul_is_taken_for_it ... ok
+test one_character_decides_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\supervise.rs (native\target\debug\build\argmind-env-windows/b376b844c1216da7\out\supervise-b376b844c1216da7.exe)
+
+running 4 tests
+test a_child_in_a_job_dies_when_the_job_closes ... ok
+test what_the_child_says_lands_in_the_log ... ok
+test a_child_in_no_job_is_still_running_a_moment_later ... ok
+test dropping_a_supervised_child_stops_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests\workspace.rs (native\target\debug\build\argmind-env-windows/d1ba924a26c84f8b\out\workspace-d1ba924a26c84f8b.exe)
+
+running 3 tests
+test paths_outside_the_folder_are_refused ... ok
+test a_replaced_file_is_backed_up_and_an_edit_must_be_unambiguous ... ok
+test a_windows_command_runs_apart_and_says_how_it_ended ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-measure/5a3b00d742983ed3\out\argmind_measure-5a3b00d742983ed3.exe)
+
+running 1 test
+test routed::tests::every_written_sentence_has_its_three_translations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\aborting.rs (native\target\debug\build\argmind-measure/dc0d36511cc00460\out\aborting-dc0d36511cc00460.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\ancestry.rs (native\target\debug\build\argmind-measure/f7f2973c0aceb5f5\out\ancestry-f7f2973c0aceb5f5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\attending.rs (native\target\debug\build\argmind-measure/8a053daf1927eda4\out\attending-8a053daf1927eda4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\browsing.rs (native\target\debug\build\argmind-measure/1461784c6aed846d\out\browsing-1461784c6aed846d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\capture.rs (native\target\debug\build\argmind-measure/d15f21dc215521e1\out\capture-d15f21dc215521e1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\choose.rs (native\target\debug\build\argmind-measure/1c7ac9cd6ffbddc9\out\choose-1c7ac9cd6ffbddc9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\clicking.rs (native\target\debug\build\argmind-measure/2ac1933ed11e5b8c\out\clicking-2ac1933ed11e5b8c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\complex.rs (native\target\debug\build\argmind-measure/bedc31cd882fa478\out\complex-bedc31cd882fa478.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\context.rs (native\target\debug\build\argmind-measure/169cff261287a0bd\out\context-169cff261287a0bd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\conversation-run.rs (native\target\debug\build\argmind-measure/a6bcabcf8cb68368\out\conversation_run-a6bcabcf8cb68368.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\crowding.rs (native\target\debug\build\argmind-measure/06368ef11d3f1aa5\out\crowding-06368ef11d3f1aa5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\describing.rs (native\target\debug\build\argmind-measure/f95504c569ea71f5\out\describing-f95504c569ea71f5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\documents.rs (native\target\debug\build\argmind-measure/118e1336ccc2196e\out\documents-118e1336ccc2196e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\errands.rs (native\target\debug\build\argmind-measure/2ea1a7608b6ab798\out\errands-2ea1a7608b6ab798.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\judging.rs (native\target\debug\build\argmind-measure/5d12c315369bfc28\out\judging-5d12c315369bfc28.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\language.rs (native\target\debug\build\argmind-measure/27045c366f16bed9\out\language-27045c366f16bed9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\listening.rs (native\target\debug\build\argmind-measure/d89f151fbe6f8777\out\listening-d89f151fbe6f8777.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\looking.rs (native\target\debug\build\argmind-measure/771e53aca25d7138\out\looking-771e53aca25d7138.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\mcp.rs (native\target\debug\build\argmind-measure/5d1680efe7896f08\out\mcp-5d1680efe7896f08.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\noticing.rs (native\target\debug\build\argmind-measure/0aa62dff65f9926a\out\noticing-0aa62dff65f9926a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\obstruction.rs (native\target\debug\build\argmind-measure/da9af7ddb71a7cdd\out\obstruction-da9af7ddb71a7cdd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\overlapping.rs (native\target\debug\build\argmind-measure/6af05a5970396bd7\out\overlapping-6af05a5970396bd7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\parroting.rs (native\target\debug\build\argmind-measure/3b10b7d42b10b010\out\parroting-3b10b7d42b10b010.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\pointer-theft.rs (native\target\debug\build\argmind-measure/03679bc8863c011a\out\pointer_theft-03679bc8863c011a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\pointing.rs (native\target\debug\build\argmind-measure/552c91f6d38672f7\out\pointing-552c91f6d38672f7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\presence.rs (native\target\debug\build\argmind-measure/2ea648b2ac57f27f\out\presence-2ea648b2ac57f27f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\programs.rs (native\target\debug\build\argmind-measure/fb8355579c1fab1a\out\programs-fb8355579c1fab1a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\pursuit.rs (native\target\debug\build\argmind-measure/956cf61c18d0bb52\out\pursuit-956cf61c18d0bb52.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\recognising.rs (native\target\debug\build\argmind-measure/63472fedfb489c85\out\recognising-63472fedfb489c85.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\release.rs (native\target\debug\build\argmind-measure/b7ace22a9e255956\out\release-b7ace22a9e255956.exe)
+
+running 4 tests
+test tests::bars_hold_in_both_directions ... ok
+test tests::a_language_list_is_read_by_its_code ... ok
+test tests::a_number_that_is_not_there_fails_its_bar ... ok
+test tests::every_bar_written_names_a_harness_this_check_runs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\remembering.rs (native\target\debug\build\argmind-measure/4c636094fd9165f4\out\remembering-4c636094fd9165f4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\reoffer-run.rs (native\target\debug\build\argmind-measure/61816dc79680a360\out\reoffer_run-61816dc79680a360.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\repair-run.rs (native\target\debug\build\argmind-measure/87f8e8cbd18bbc5b\out\repair_run-87f8e8cbd18bbc5b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\replies-run.rs (native\target\debug\build\argmind-measure/d1ef0e5d371cbaa2\out\replies_run-d1ef0e5d371cbaa2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\routing.rs (native\target\debug\build\argmind-measure/fffc493552f631d9\out\routing-fffc493552f631d9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\saying-run.rs (native\target\debug\build\argmind-measure/7460ebfbc3640daa\out\saying_run-7460ebfbc3640daa.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\screen.rs (native\target\debug\build\argmind-measure/1cfa5f2fad8cb83f\out\screen-1cfa5f2fad8cb83f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\seam.rs (native\target\debug\build\argmind-measure/a765ca291bff0588\out\seam-a765ca291bff0588.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\seeing.rs (native\target\debug\build\argmind-measure/19a47c86ccc6bd60\out\seeing-19a47c86ccc6bd60.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\sure.rs (native\target\debug\build\argmind-measure/f66e9ba14f7bd671\out\sure-f66e9ba14f7bd671.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\talk.rs (native\target\debug\build\argmind-measure/6469f1d4e67c68f5\out\talk-6469f1d4e67c68f5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tasks.rs (native\target\debug\build\argmind-measure/816244333b4db1a1\out\tasks-816244333b4db1a1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tongues.rs (native\target\debug\build\argmind-measure/1ba898b68c080b51\out\tongues-1ba898b68c080b51.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\turned.rs (native\target\debug\build\argmind-measure/3e43c40d7c354eb1\out\turned-3e43c40d7c354eb1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\typing.rs (native\target\debug\build\argmind-measure/c5e5d4302a967656\out\typing-c5e5d4302a967656.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\voicing.rs (native\target\debug\build\argmind-measure/36133614532fab15\out\voicing-36133614532fab15.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\capture.rs (native\target\debug\build\argmind-measure/a8e08b0e907e50d9\out\capture-a8e08b0e907e50d9.exe)
+
+running 4 tests
+test a_window_caught_mid_paint_does_not_overwrite_a_full_reading ... ok
+test a_window_title_becomes_the_filename_it_already_has ... ok
+test every_committed_fixture_is_written_back_byte_for_byte ... ok
+test rewriting_every_fixture_leaves_the_fingerprint_alone ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\choosing.rs (native\target\debug\build\argmind-measure/6c4bc4c806da25ad\out\choosing-6c4bc4c806da25ad.exe)
+
+running 3 tests
+test every_verdict_is_reachable ... ok
+test the_positions_and_the_tally_match_a_committed_run ... ok
+test the_scorer_reproduces_every_committed_verdict ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\conversation.rs (native\target\debug\build\argmind-measure/b57cd282c3e81cd4\out\conversation-b57cd282c3e81cd4.exe)
+
+running 14 tests
+test a_prompt_whose_shape_has_moved_is_an_error_and_not_an_empty_window ... ok
+test no_filler_line_names_anything_the_probes_are_looking_for ... ok
+test a_control_that_did_not_misbehave_leaves_the_treatment_unreadable ... ok
+test a_probe_whose_anchor_never_landed_is_void_rather_than_failed ... ok
+test the_control_arm_is_the_same_conversation_with_the_treatment_removed ... ok
+test the_worst_draw_is_what_counts_and_a_void_cell_is_neither ... ok
+test the_readings_that_no_recorded_run_has_ever_exercised ... ok
+test the_floor_verdicts_come_back_out_of_the_clicks ... ok
+test the_history_a_turn_writes_is_the_one_the_run_recorded ... ok
+test the_cases_and_the_filler_are_the_ones_the_runs_used ... ok
+test every_committed_verdict_comes_out_the_same ... ok
+test the_conversation_that_was_had_is_the_one_the_script_writes ... ok
+test the_tables_are_the_ones_python_printed ... ok
+test the_window_the_model_saw_is_rebuilt_from_the_turns ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests\crowding.rs (native\target\debug\build\argmind-measure/e9ea69d2431feeef\out\crowding-e9ea69d2431feeef.exe)
+
+running 5 tests
+test a_goal_with_no_answer_reports_no_position ... ok
+test padding_never_adds_another_right_answer ... ok
+test padding_never_duplicates_a_name_already_on_the_screen ... ok
+test the_shortest_arm_is_the_screen_untouched ... ok
+test the_answer_moves_as_the_list_grows ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\prints.rs (native\target\debug\build\argmind-measure/70f37bf0ae76eeee\out\prints-70f37bf0ae76eeee.exe)
+
+running 5 tests
+test a_destination_refuses_a_path_that_is_already_there ... ok
+test the_cost_record_has_the_same_shape_and_says_nothing_when_there_was_no_reply ... ok
+test the_fixtures_hash_to_what_python_records ... ok
+test the_fixtures_load_to_the_same_widgets ... ok
+test the_screen_print_is_invariant_to_a_rename ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\reoffer.rs (native\target\debug\build\argmind-measure/d85e73305e01f900\out\reoffer-d85e73305e01f900.exe)
+
+running 5 tests
+test the_sign_test_gives_the_p_values_the_commits_quote ... ok
+test an_offer_that_never_arrived_is_void_rather_than_failed ... ok
+test the_same_two_turns_mean_different_things_in_different_groups ... ok
+test the_slot_between_the_widgets_and_the_turn_is_read_generically ... ok
+test every_committed_verdict_comes_out_the_same ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\repair.rs (native\target\debug\build\argmind-measure/06690c63901a579d\out\repair-06690c63901a579d.exe)
+
+running 5 tests
+test the_scorer_can_say_all_of_its_words ... ok
+test the_sensitivity_floor_is_what_the_docstrings_quote ... ok
+test the_case_lists_hash_to_the_same_f ... ok
+test the_repair_verdicts_come_out_the_same ... ok
+test the_language_verdicts_come_out_the_same ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\replies.rs (native\target\debug\build\argmind-measure/f4567eb16420aed7\out\replies-f4567eb16420aed7.exe)
+
+running 9 tests
+test a_blank_line_is_not_a_line_that_said_nothing ... ok
+test a_moved_chunk_boundary_changes_nothing_except_the_fingerprint ... ok
+test a_thinking_line_keeps_its_length_and_loses_its_words ... ok
+test the_arms_record_the_scene_lists_their_names_claim ... ok
+test each_of_the_three_comparisons_catches_something_the_others_cannot ... ok
+test a_row_that_does_not_replay_is_refused_rather_than_stored ... ok
+test the_coverage_and_the_disagreements_are_the_ones_python_reports ... ok
+test the_chunk_boundaries_survive_the_codec ... ok
+test every_recorded_row_still_reproduces_the_call_it_recorded ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests\saying.rs (native\target\debug\build\argmind-measure/bf5ca5419e60d70f\out\saying-bf5ca5419e60d70f.exe)
+
+running 4 tests
+test the_control_set_keeps_its_legitimate_numbers ... ok
+test a_number_that_came_from_the_screen_is_not_a_leak ... ok
+test every_number_in_every_committed_reply_is_classified_the_same ... ok
+test the_answer_verdicts_come_out_the_same ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\sending.rs (native\target\debug\build\argmind-measure/ca954acb41223ecd\out\sending-ca954acb41223ecd.exe)
+
+running 5 tests
+test a_sender_counts_what_it_actually_sent ... ok
+test the_normalised_print_ignores_line_endings ... ok
+test the_conversation_runs_are_read_the_same_way ... ok
+test the_three_states_are_three_different_sentences ... ok
+test the_caveat_is_the_sentence_python_prints ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-rules/848e6e1cdc2a2910\out\argmind_rules-848e6e1cdc2a2910.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\a_picture_points_only_where_the_list_is_blind.rs (native\target\debug\build\argmind-rules/00a24b695a768d95\out\a_picture_points_only_where_the_list_is_blind-00a24b695a768d95.exe)
+
+running 5 tests
+test the_door_this_rule_guards_still_exists ... ok
+test a_point_inside_always_waits_for_a_person ... ok
+test the_marked_picture_is_made_after_the_look_and_read_by_its_route ... ok
+test a_model_is_shown_a_picture_in_one_place ... ok
+test a_point_inside_is_made_in_one_file_and_never_by_the_core ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\licences.rs (native\target\debug\build\argmind-rules/83c5397863ad9227\out\licences-83c5397863ad9227.exe)
+
+running 6 tests
+test a_dependency_behind_a_target_is_still_seen ... ok
+test path_dependencies_are_not_demanded_of_the_record ... ok
+test the_reader_understands_the_shapes_it_is_given_and_says_so_when_it_cannot ... ok
+test what_argmind_downloads_and_runs_is_in_the_record ... ok
+test every_dependency_is_recorded_and_its_licence_is_allowed ... ok
+test nothing_in_the_rust_table_has_stopped_being_a_dependency ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\one_place_acts.rs (native\target\debug\build\argmind-rules/634aefe8955d2383\out\one_place_acts-634aefe8955d2383.exe)
+
+running 3 tests
+test there_is_an_application_to_check ... ok
+test the_one_caller_is_act_and_act_is_what_an_answer_reaches ... ok
+test exactly_one_place_calls_perform ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\the_app_names_no_platform.rs (native\target\debug\build\argmind-rules/f6a0f225e7fed9c4\out\the_app_names_no_platform-f6a0f225e7fed9c4.exe)
+
+running 4 tests
+test the_one_file_that_knows_offers_both_answers ... ok
+test the_environment_that_can_do_nothing_depends_on_nothing_platform_specific ... ok
+test only_one_place_starts_a_child_process ... ok
+test only_one_file_in_the_application_knows_which_operating_system_this_is ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\the_app_takes_no_photograph.rs (native\target\debug\build\argmind-rules/254179578cab9636\out\the_app_takes_no_photograph-254179578cab9636.exe)
+
+running 3 tests
+test the_permission_that_allowed_the_narrowing_is_real ... ok
+test the_door_this_rule_guards_still_exists ... ok
+test only_one_file_in_the_application_takes_a_photograph ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\the_core_is_blind.rs (native\target\debug\build\argmind-rules/54c6e847cf471ea4\out\the_core_is_blind-54c6e847cf471ea4.exe)
+
+running 4 tests
+test what_is_rendered_into_the_prompt_never_mentions_a_rectangle ... ok
+test there_is_a_core_to_check ... ok
+test no_core_module_asks_a_model_for_a_coordinate ... ok
+test the_core_names_no_platform ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\the_surface_hides_no_hand.rs (native\target\debug\build\argmind-rules/ecf2fb1382334177\out\the_surface_hides_no_hand-ecf2fb1382334177.exe)
+
+running 1 test
+test touching_forwards_every_method_hands_has ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\the_voice_cannot_act.rs (native\target\debug\build\argmind-rules/c72069351720b37f\out\the_voice_cannot_act-c72069351720b37f.exe)
+
+running 6 tests
+test the_command_line_has_no_microphone ... ok
+test the_seam_cannot_name_a_session ... ok
+test there_is_a_seam_and_a_command_line_to_check ... ok
+test only_a_reply_that_was_asked_for_is_spoken_aloud ... ok
+test the_core_has_no_ears_and_no_mouth ... ok
+test nothing_outside_the_core_performs_except_the_three_that_may ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\the_work_screen_is_shown_only_to_the_person.rs (native\target\debug\build\argmind-rules/a042a23e1cb7ec6d\out\the_work_screen_is_shown_only_to_the_person-a042a23e1cb7ec6d.exe)
+
+running 3 tests
+test the_door_this_rule_guards_still_exists ... ok
+test the_core_never_names_the_picture ... ok
+test one_route_reads_the_work_screen_and_it_writes_to_the_page ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\third_party_notices.rs (native\target\debug\build\argmind-rules/2c6bca8ffa61d4e3\out\third_party_notices-2c6bca8ffa61d4e3.exe)
+
+running 4 tests
+test every_section_carries_a_licence_text ... ok
+test every_crate_in_the_executables_has_its_notice ... ok
+test the_webview2_loader_licence_was_read_for_the_loader_that_is_linked ... ok
+test the_notices_name_nothing_the_executables_no_longer_contain ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-serve/f5d254996937b3de\out\argmind_serve-f5d254996937b3de.exe)
+
+running 88 tests
+test app::attention_tests::each_of_the_three_readings_says_a_different_thing ... ok
+test app::attention_tests::the_movement_half_is_untouched_by_the_head_half ... ok
+test app::attention_tests::the_switch_off_changes_the_line_by_nothing ... ok
+test app::attention_tests::unreadable_does_not_claim_the_head_was_turned ... ok
+test app::presence_tests::somebody_typing_is_there_whatever_the_camera_saw ... ok
+test app::presence_tests::an_old_face_is_not_a_person_now ... ok
+test app::presence_tests::a_face_keeps_a_still_person_present ... ok
+test app::refusal_tests::an_answer_the_screen_outran_is_its_own_outcome ... ok
+test app::question_tests::attention_says_it_is_a_head_and_that_the_model_never_sees_it ... ok
+test app::refusal_tests::nothing_counted_is_the_ordinary_gone ... ok
+test app::presence_tests::with_no_face_pass_it_is_movement_alone_as_before ... ok
+test app::refusal_tests::late_wins_when_both_moved ... ok
+test errands::tests::a_stale_step_is_not_applied ... ok
+test app::question_tests::remembering_faces_says_what_is_kept_and_where ... ok
+test faces::tests::both_fixes_fetch_and_neither_installs ... ok
+test faces::tests::the_sentence_names_the_bigger_file ... ok
+test deliver::tests::a_long_file_is_cut_and_says_so ... ok
+test looking::tests::a_box_is_read_as_its_middle_with_its_label ... ok
+test looking::tests::a_grid_is_blind_and_the_window_around_it_is_not ... ok
+test looking::tests::the_effect_names_the_container_and_holds_the_point_as_a_fraction ... ok
+test app::refusal_tests::copies_that_appeared_are_not_reported_as_vanishing ... ok
+test errands::tests::adding_numbers_them_and_refuses_rather_than_trims ... ok
+test looking::tests::the_picture_is_kept_for_its_row_and_let_go_with_it ... ok
+test errands::tests::the_oldest_open_is_stepped_and_the_oldest_untold_is_said ... ok
+test errands::tests::the_page_gets_one_line_that_parses ... ok
+test looking::tests::a_point_in_the_picture_is_placed_on_the_window ... ok
+test errands::tests::answering_a_finished_one_starts_it_again ... ok
+test looking::tests::a_point_on_a_button_is_the_lists_and_one_in_the_grid_is_not ... ok
+test looking::tests::a_point_on_the_screen_is_found_in_the_picture_of_it ... ok
+test looking::tests::a_turn_that_chose_a_button_does_not_look_and_one_that_chose_the_grid_does ... ok
+test people::tests::a_duplicated_key_is_dropped_rather_than_renamed ... ok
+test looking::tests::only_a_request_to_press_looks ... ok
+test faces::tests::the_two_files_do_not_land_on_each_other ... ok
+test looking::tests::the_picture_is_of_the_place_chosen_or_the_only_one ... ok
+test people::tests::a_different_face_gets_its_own_row ... ok
+test people::tests::a_name_is_the_persons_and_argmind_never_invents_one ... ok
+test people::tests::a_file_from_before_this_field_asks_once_more_rather_than_never ... ok
+test people::tests::a_new_face_is_enrolled_and_the_same_face_is_recognised ... ok
+test people::tests::a_print_of_the_wrong_shape_is_refused_rather_than_compared ... ok
+test people::tests::a_person_with_no_name_is_worth_asking_about_exactly_once ... ok
+test people::tests::a_roster_survives_the_round_trip ... ok
+test people::tests::a_row_from_before_the_preparation_changed_is_kept ... ok
+test people::tests::forgetting_does_not_hand_the_key_to_the_next_stranger ... ok
+test platform::tests::the_work_screen_is_drawn_for_the_page_and_gone_when_closed ... ignored
+test people::tests::a_stray_frame_of_somebody_known_is_not_a_new_person ... ok
+test people::tests::having_asked_survives_the_file ... ok
+test people::tests::no_picture_is_anywhere_in_what_is_written ... ok
+test people::tests::nobody_renders_as_something_a_person_can_read ... ok
+test people::tests::one_frame_of_a_stranger_writes_nothing_down ... ok
+test people::tests::the_counter_survives_a_round_trip_too ... ok
+test tact::tests::a_remark_about_a_screen_they_have_left_is_dropped_however_it_is_timed ... ok
+test pursuit::tests::a_report_is_one_short_sentence ... ok
+test tact::tests::a_remark_held_too_long_goes ... ok
+test spoken::tests::the_refusals_other_modules_write_are_in_the_table ... ok
+test spoken::tests::holes_are_filled_and_an_unset_language_is_korean ... ok
+test surface::tests::closing_and_the_desktop_take_it_back ... ok
+test route::tests::the_model_moves_a_turn_to_work_and_nothing_else ... ok
+test surface::tests::ordinary_talk_moves_nothing ... ok
+test tact::tests::a_held_remark_is_said_when_they_look_back ... ok
+test people::tests::the_strongest_match_wins_rather_than_the_first ... ok
+test tact::tests::a_turned_head_holds_the_remark ... ok
+test spoken::tests::every_sentence_is_in_the_list_and_written_four_times_in_four_scripts ... ok
+test route::tests::the_owner_requests_go_where_they_went ... ok
+test people::tests::one_mangled_row_does_not_lose_the_others ... ok
+test spoken::tests::the_example_of_what_to_remember_is_one_its_own_language_keeps ... ok
+test surface::tests::the_switch_comes_back_however_the_scope_is_left ... ok
+test people::tests::somebody_already_named_is_never_asked_about ... ok
+test tact::tests::the_file_round_trips_and_zero_writes_nothing ... ok
+test tact::tests::the_gap_grows_with_the_dial ... ok
+test surface::tests::searching_is_said_and_a_search_box_is_not_a_search ... ok
+test people::tests::the_roster_fills_rather_than_evicting_quietly ... ok
+test surface::tests::the_pane_moves_in_english_chinese_and_japanese ... ok
+test tact::tests::at_zero_it_is_exactly_today ... ok
+test surface::tests::sites_open_and_a_request_after_them_carries_on ... ok
+test tact::tests::no_evidence_is_never_a_reason_to_wait ... ok
+test surface::tests::an_address_is_opened_and_anything_else_is_searched ... ok
+test wonders::tests::a_choice_and_a_name_cannot_stack ... ok
+test wonders::tests::a_choice_is_skippable_like_every_other_question ... ok
+test wonders::tests::an_id_is_never_reused ... ok
+test wonders::tests::a_very_long_answer_is_cut_rather_than_refused ... ok
+test wonders::tests::a_choice_asks_how_many_there_are_and_offers_each ... ok
+test wonders::tests::an_empty_answer_is_a_skip_and_still_resolves_it ... ok
+test wonders::tests::a_stale_answer_changes_nothing ... ok
+test wonders::tests::one_at_a_time_and_the_second_is_dropped_rather_than_queued ... ok
+test wonders::tests::answering_frees_the_slot_and_says_what_it_was_about ... ok
+test wonders::tests::what_is_read_is_a_question_and_the_box_says_it_may_be_skipped ... ok
+test deliver::tests::what_was_made_or_changed_is_found_and_backups_and_untouched_files_are_not ... ok
+test app::question_tests::every_switch_asks_with_more_than_its_own_name has been running for over 60 seconds
+test app::question_tests::every_switch_asks_with_more_than_its_own_name ... ok
+
+test result: ok. 87 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 146.78s
+
+     Running unittests src\bin\argmind.rs (native\target\debug\build\argmind-serve/751b5594bc235eea\out\argmind-751b5594bc235eea.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\argmind-app.rs (native\target\debug\build\argmind-serve/1a74856536a92be1\out\argmind_app-1a74856536a92be1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\serve.rs (native\target\debug\build\argmind-serve/cc504bd815fdde0a\out\serve-cc504bd815fdde0a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\acting.rs (native\target\debug\build\argmind-serve/337fe982535e839c\out\acting-337fe982535e839c.exe)
+
+running 7 tests
+test the_window_says_how_often_the_model_is_wrong ... ok
+test it_is_two_routes_and_not_a_toggle ... ok
+test it_is_a_permission_like_the_others ... ok
+test a_silent_notice_does_not_take_a_turn_of_memory ... ok
+test an_automatic_run_goes_through_the_same_offer_a_person_would_press ... ok
+test doubt_still_asks_even_when_acting_is_allowed ... ok
+test argmind_own_idea_needs_a_person_and_not_a_standing_yes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\activity.rs (native\target\debug\build\argmind-serve/69b909c912491cdd\out\activity-69b909c912491cdd.exe)
+
+running 5 tests
+test a_proposal_reads_back_through_the_shape_it_was_written_in ... ok
+test the_page_gets_json_that_parses ... ok
+test the_interface_talking_to_itself_is_not_a_line ... ok
+test what_the_page_is_told_becomes_a_line ... ok
+test the_same_window_twice_is_one_line_and_the_list_is_bounded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cards.rs (native\target\debug\build\argmind-serve/96d5b20d81a594a7\out\cards-96d5b20d81a594a7.exe)
+
+running 2 tests
+test a_failed_step_shows_the_line_that_names_the_error ... ok
+test a_step_that_went_ahead_shows_its_first_line ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\decided.rs (native\target\debug\build\argmind-serve/4319b363b84426ed\out\decided-4319b363b84426ed.exe)
+
+running 12 tests
+test nothing_that_performs_an_action_can_be_answered_always ... ok
+test a_one_off_leaves_nothing_behind_and_an_always_does ... ok
+test the_aloud_route_is_a_switch_with_two_positions ... ok
+test a_key_or_a_value_this_does_not_know_is_dropped ... ok
+test the_settings_decide_whether_it_listens_and_the_flag_only_fills_a_gap ... ok
+test only_the_four_words_are_answers ... ok
+test what_is_written_is_what_comes_back ... ok
+test speaking_aloud_is_decided_in_the_settings_and_the_flag_fills_the_gap ... ok
+test everything_decidable_is_listed_answered_or_not ... ok
+test the_watch_is_allowed_by_default_and_the_file_still_says_nothing ... ok
+test a_standing_answer_is_sent_with_the_question_so_the_page_can_stop_asking ... ok
+test the_list_is_the_needs_the_switches_and_the_two_that_cost_something ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.23s
+
+     Running tests\errands.rs (native\target\debug\build\argmind-serve/bc09c10994416662\out\errands-bc09c10994416662.exe)
+
+running 3 tests
+test a_malformed_errand_path_is_unknown ... ok
+test an_errand_and_its_answer_carry_their_words_in_the_body ... ok
+test the_list_written_down_reads_back_the_same ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\fetch.rs (native\target\debug\build\argmind-serve/ac4713aba6b2921b\out\fetch-ac4713aba6b2921b.exe)
+
+running 5 tests
+test a_download_whose_hash_is_wrong_is_deleted ... ignored, needs the network
+test the_model_hash_in_the_source_is_the_one_the_server_publishes ... ignored, needs the network
+test downloads_do_not_land_beside_the_program_or_in_your_documents ... ok
+test a_download_that_cannot_be_authenticated_is_refused ... ok
+test a_file_hashes_to_what_it_hashes_to ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests\fix.rs (native\target\debug\build\argmind-serve/62701b389bd925ae\out\fix-62701b389bd925ae.exe)
+
+running 11 tests
+test an_elevated_command_says_administrator_before_it_asks ... ok
+test fetching_a_model_says_that_nothing_is_executed ... ok
+test making_the_sandbox_says_what_it_installs_and_what_it_shuts_out ... ok
+test the_window_names_what_it_will_do ... ok
+test each_kind_of_question_has_its_own_title ... ok
+test every_kind_of_question_is_a_question ... ok
+test opening_a_page_says_that_it_installs_nothing ... ok
+test starting_ollama_says_that_nothing_is_downloaded ... ok
+test the_body_ends_on_the_question ... ok
+test downloading_and_running_a_stranger_is_named_as_that ... ok
+test an_installed_ollama_is_offered_a_start_and_not_an_installer ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.43s
+
+     Running tests\interface.rs (native\target\debug\build\argmind-serve/16083bc8bdbcbd73\out\interface-16083bc8bdbcbd73.exe)
+
+running 7 tests
+test choosing_travels_as_a_route ... ok
+test the_tray_follows_the_same_choice_as_the_page ... ok
+test the_choice_is_written_down_and_stamped_into_the_page ... ok
+test every_row_is_whole_and_written_in_its_own_script ... ok
+test every_korean_sentence_the_page_writes_has_a_row ... ok
+test the_servers_other_sentences_are_counted ... ok
+test what_a_person_meets_first_from_the_server_has_a_row ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\launchable.rs (native\target\debug\build\argmind-serve/1e90e17d9c941608\out\launchable-1e90e17d9c941608.exe)
+
+running 2 tests
+test so_can_the_console_one ... ok
+test the_application_can_be_started_by_double_clicking_it ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.81s
+
+     Running tests\mind.rs (native\target\debug\build\argmind-serve/acb8fafae49255c5\out\mind-acb8fafae49255c5.exe)
+
+running 14 tests
+test a_file_with_rubbish_in_it_loses_the_rubbish_and_nothing_else ... ok
+test a_hand_edited_file_keeps_only_what_is_a_sentence_and_no_more_than_the_most ... ok
+test a_goal_with_punctuation_in_it_survives ... ok
+test a_mirrored_reply_is_replaced_by_an_honest_one ... ok
+test kept_sentences_written_down_read_back_the_same ... ok
+test a_mind_written_down_reads_back_the_same ... ok
+test choosing_a_language_travels_as_a_route ... ok
+test an_impossible_number_is_brought_down ... ok
+test nothing_set_writes_an_empty_file_and_an_empty_file_is_rest ... ok
+test the_dial_route_takes_the_four_names_and_no_others ... ok
+test the_goal_route_carries_the_sentence_in_the_body ... ok
+test the_language_is_written_down_and_an_unknown_one_is_rest ... ok
+test the_programs_own_sentence_and_the_ear_follow_the_language ... ok
+test keeping_and_forgetting_travel_as_routes ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\portable.rs (native\target\debug\build\argmind-serve/15d0fad204a161a9\out\portable-15d0fad204a161a9.exe)
+
+running 3 tests
+test this_file_needs_the_headless_feature_and_did_not_run ... ok
+test the_seam_asks_for_patterns_only_where_there_are_any ... ok
+test the_application_does_not_build_its_own_hands ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\proposals.rs (native\target\debug\build\argmind-serve/21c9e513ea3426af\out\proposals-21c9e513ea3426af.exe)
+
+running 8 tests
+test a_turn_that_offers_three_things_offers_three_buttons ... ok
+test an_offer_waits_and_only_a_confirmation_releases_it ... ok
+test a_web_offer_is_still_a_web_offer_when_it_is_confirmed ... ok
+test a_stale_button_cannot_confirm_a_later_proposal ... ok
+test a_proposal_can_only_be_answered_once ... ok
+test declining_returns_the_effect_so_the_conversation_hears_about_it ... ok
+test clearing_hands_back_what_was_still_waiting ... ok
+test a_disagreeing_hint_does_not_stop_the_button ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\recogniser.rs (native\target\debug\build\argmind-serve/fa7cdd1208691079\out\recogniser-fa7cdd1208691079.exe)
+
+running 12 tests
+test it_builds_from_nothing_and_the_server_answers ... ignored, clones, downloads 141 MB and compiles for minutes
+test a_progress_line_is_recognised_and_nothing_else_is ... ok
+test a_description_survives_a_commit_that_is_not_forty_characters ... ok
+test an_already_built_server_is_offered_as_a_start_not_a_build ... ok
+test the_last_few_of_a_short_list_is_the_whole_list ... ok
+test what_is_pinned_is_a_full_object_name ... ok
+test the_model_half_is_a_fetch_with_the_published_hash ... ok
+test the_source_and_the_binary_live_under_the_users_own_folder ... ok
+test the_window_says_it_will_run_what_it_compiles ... ok
+test a_binary_from_some_other_commit_does_not_count_as_ready ... ok
+test the_libraries_a_binary_needs_come_from_the_binary ... ok
+test the_button_exists_only_when_the_tools_do ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.54s
+
+     Running tests\rules.rs (native\target\debug\build\argmind-serve/6b9ffaa090ea6e75\out\rules-6b9ffaa090ea6e75.exe)
+
+running 2 tests
+test the_rules_travel_whole_in_the_body ... ok
+test the_persons_rules_reach_the_work_screen ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\senses.rs (native\target\debug\build\argmind-serve/c926616b27da394b\out\senses-c926616b27da394b.exe)
+
+running 11 tests
+test a_blank_reading_is_not_rendered ... ok
+test a_sense_keeps_only_its_latest_reading ... ok
+test a_sense_that_stopped_is_forgotten_rather_than_left_stale ... ok
+test a_turn_in_flight_tells_the_senses_to_stand_down ... ok
+test an_answer_that_returns_early_still_lets_the_senses_back ... ok
+test what_goes_into_the_prompt_says_how_old_it_is ... ok
+test the_note_the_page_receives_is_json_a_page_can_read ... ok
+test the_sense_the_caller_already_shows_is_left_out ... ok
+test every_thread_sees_the_same_bit ... ok
+test no_camera_is_not_an_empty_room ... ok
+test every_payload_the_page_parses_is_json_a_page_can_read ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.12s
+
+     Running tests\speaker.rs (native\target\debug\build\argmind-serve/092496111766eed8\out\speaker-092496111766eed8.exe)
+
+running 13 tests
+test building_the_voice_is_a_different_decision_from_building_the_recogniser ... ok
+test the_quantisations_are_the_ones_that_were_measured ... ok
+test the_source_is_pinned_to_one_object_name ... ok
+test the_voice_and_the_sdk_are_each_their_own_permission ... ok
+test the_window_names_the_commit_the_size_the_port_and_the_gpu ... ok
+test the_voice_and_the_recogniser_do_not_stand_on_each_other ... ok
+test there_is_room_under_the_path_limit_for_what_cmake_puts_below_it ... ok
+test the_sdk_is_offered_as_an_elevated_interactive_install ... ok
+test the_weights_are_fetched_with_a_hash_and_are_not_a_stranger ... ok
+test a_binary_from_another_commit_is_not_ready ... ok
+test the_sdk_is_found_through_the_machines_setting_rather_than_this_processs_path ... ok
+test the_neural_voice_is_chosen_exactly_when_the_server_is_answering ... ok
+test the_build_is_only_offered_when_the_tools_and_the_sdk_are_both_there ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.58s
+
+     Running tests\starting.rs (native\target\debug\build\argmind-serve/a82f0633478240a0\out\starting-a82f0633478240a0.exe)
+
+running 4 tests
+test the_stamp_is_the_last_thing_a_build_writes ... ok
+test neither_build_fix_can_reach_a_compiler_before_the_short_circuit ... ok
+test a_tree_built_from_this_commit_is_started_rather_than_rebuilt ... ok
+test anything_less_than_built_and_loadable_goes_the_long_way ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\voice.rs (native\target\debug\build\argmind-serve/b4d9983f1debc824\out\voice-b4d9983f1debc824.exe)
+
+running 11 tests
+test a_missing_or_unknown_voice_is_still_one_fixed_voice ... ok
+test the_presets_are_ordered_by_the_pitch_they_claim ... ok
+test a_voice_written_down_is_a_voice_read_back ... ok
+test the_sample_is_something_a_person_will_hear_repeatedly ... ok
+test the_reference_is_a_sentence_the_extractor_can_work_with ... ok
+test no_two_presets_are_the_same_person ... ok
+test a_voice_is_asked_for_by_one_name ... ok
+test the_voice_is_a_key_and_not_a_kind ... ok
+test the_wobble_is_the_honest_one ... ok
+test every_preset_can_be_named_in_a_request ... ok
+test the_row_says_when_the_choice_does_nothing ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\wire.rs (native\target\debug\build\argmind-serve/82563d431188703b\out\wire-82563d431188703b.exe)
+
+running 18 tests
+test a_request_without_the_token_gets_nowhere ... ok
+test a_page_from_another_name_cannot_reach_the_agent ... ok
+test a_permission_answer_is_two_segments ... ok
+test the_agent_is_not_reachable_from_the_network ... ok
+test one_cookie_is_read_out_of_the_several_a_browser_sends ... ok
+test a_request_it_cannot_read_is_refused_rather_than_guessed_at ... ok
+test the_microphone_opens_only_while_the_key_is_held ... ok
+test the_token_is_freshly_minted_and_not_a_constant ... ok
+test nothing_reads_a_query_string ... ok
+test the_work_folder_opens_only_by_a_post ... ok
+test the_routes_for_the_new_switches_parse ... ok
+test every_line_of_a_payload_is_framed ... ok
+test a_response_says_how_long_it_is_in_bytes ... ok
+test the_work_screen_is_read_by_number_and_its_title_travels_escaped ... ok
+test the_only_way_to_make_it_act_is_a_confirmation ... ok
+test only_the_page_and_its_scripts_are_served_without_a_token ... ok
+test the_page_can_authenticate_without_being_able_to_send_a_header ... ok
+test installing_something_names_it_and_is_never_a_get ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-voice/599c47ffc212b4e8\out\argmind_voice-599c47ffc212b4e8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\heard.rs (native\target\debug\build\argmind-voice/4f7613ec22407a9d\out\heard-4f7613ec22407a9d.exe)
+
+running 4 tests
+test pace_is_characters_of_transcript_per_second_of_audio ... ok
+test a_long_silence_transcribed_as_a_short_phrase_paces_slower_than_speech ... ok
+test audio_with_no_length_paces_at_infinity ... ok
+test a_transcript_is_text_a_length_and_a_time_and_nothing_else ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (native\target\debug\build\argmind-window/d3e99ba904cae649\out\argmind_window-d3e99ba904cae649.exe)
+
+running 1 test
+test pane_tests::the_pane_goes_to_the_web_and_nowhere_else ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\shell.rs (native\target\debug\build\argmind-window/f5c087bab19d3407\out\shell-f5c087bab19d3407.exe)
+
+running 3 tests
+test only_this_machine_is_a_place_this_window_will_go ... ok
+test what_it_does_when_nobody_says_otherwise ... ok
+test the_icon_is_four_bytes_a_pixel_and_a_circle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_browser
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_face
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_linux
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_none
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_ollama
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_qwentts
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_whisper
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_env_windows
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_measure
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_rules
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_serve
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_voice
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests argmind_window
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

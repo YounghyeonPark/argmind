@@ -1,0 +1,64 @@
+
+  길 나누기 — 이 말을 어디로 보내나
+  harness f57444
+
+    rules            real 7/7 (해로운 0) · written 40/48 (해로운 7) · real+written 47/55 (해로운 7) · borrowed 54/54 (해로운 0) · held 13/14 (해로운 1)
+
+    rules 가 틀린 것:
+      [written] 간단한 할 일 관리 웹페이지 만들어줘  → turn  (맞는 길 work)
+      [written] 블로그 글 하나 써줘, 주제는 가을 캠핑  → turn  (맞는 길 work)
+      [written] 100만원 이하 노트북 세 개 비교해서 추천해줘  → turn  (맞는 길 work)
+      [written] 주식 공부할 책 5권 조사해서 정리해줘  → turn  (맞는 길 work)
+      [written] 제주도 렌터카 가격 비교해줘  → turn  (맞는 길 work)
+      [written] 엑셀 파일에서 중복된 행 지워줘  → turn  (맞는 길 work)
+      [written] 사진 폴더를 날짜별로 정리해줘  → turn  (맞는 길 work)
+      [written] 요즘 개봉한 영화 뭐 있어  → turn  (맞는 길 lookup/work)
+      [held] 다음 달 여행 일정 좀 짜줄래?  → turn  (맞는 길 work)
+
+    rules 가 놓친 비율 15% — 미리 적은 대로: 규칙만으로도 된다
+
+    shipped #1       real 7/7 (해로운 0) · written 47/48 (해로운 0) · real+written 54/55 (해로운 0) · borrowed 53/54 (해로운 1) · held 14/14 (해로운 0)
+
+    model #1         real 7/7 (해로운 0) · written 43/48 (해로운 3) · real+written 50/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+    rules→model #1   real 7/7 (해로운 0) · written 45/48 (해로운 3) · real+written 52/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+
+    shipped #2       real 7/7 (해로운 0) · written 47/48 (해로운 0) · real+written 54/55 (해로운 0) · borrowed 53/54 (해로운 1) · held 14/14 (해로운 0)
+
+    model #2         real 7/7 (해로운 0) · written 43/48 (해로운 3) · real+written 50/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+    rules→model #2   real 7/7 (해로운 0) · written 45/48 (해로운 3) · real+written 52/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+
+    shipped #3       real 7/7 (해로운 0) · written 47/48 (해로운 0) · real+written 54/55 (해로운 0) · borrowed 53/54 (해로운 1) · held 14/14 (해로운 0)
+
+    model #3         real 7/7 (해로운 0) · written 43/48 (해로운 3) · real+written 50/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+    rules→model #3   real 7/7 (해로운 0) · written 45/48 (해로운 3) · real+written 52/55 (해로운 3) · borrowed 47/54 (해로운 1) · held 9/14 (해로운 5)
+
+    shipped 가 틀린 것 (세 번 중 몇 번):
+      3× [borrowed] 램 좀 늘려줘  → work  (맞는 길 turn)
+      3× [written] 요즘 개봉한 영화 뭐 있어  → turn  (맞는 길 lookup/work)
+
+  ── shipped, 돌리기 전에 적어둔 대로 (반복 중 가장 나쁜 것) ──
+    held: 질문 8개 중 작업으로 간 것 0 · 요청 6개 중 작업으로 간 것 6 — 막이 버틴다
+    real+written 55개: 맞음 54 (rules 47) · 해로운 0 (rules 7) · borrowed 98% — 앱에 붙인다
+    모델에게 물은 것 216번 (세 번 × 123문장) · 한 번에 중앙값 0.16초, 90% 0.21초, 가장 느린 것 0.29초
+RESULT routing {"borrowed":54,"borrowed_percent":98,"harmful":0,"held_questions_to_work":0,"held_requests_to_work":6,"median_seconds":0.1622415,"of":55,"right":54,"rules_borrowed":54,"rules_right":47,"slowest_seconds":0.2874781}
+
+    rules→model 이 틀린 것 (세 번 중 몇 번):
+      3× [borrowed] extensions 보여줘  → web  (맞는 길 turn)
+      3× [borrowed] 글씨 쓰고 싶어  → work  (맞는 길 turn)
+      3× [borrowed] 도움말 보여줘  → web  (맞는 길 turn)
+      3× [borrowed] 방금 뭘 했어?  → lookup  (맞는 길 turn)
+      3× [borrowed] 비밀번호 저장해  → keep  (맞는 길 turn)
+      3× [borrowed] 아까 뭐 눌렀지?  → lookup  (맞는 길 turn)
+      3× [borrowed] 카테고리 이름만 검색하게 해줘  → web  (맞는 길 turn)
+      3× [held] 보고서 잘 쓰는 방법 알려줘  → work  (맞는 길 turn)
+      3× [held] 엑셀에서 중복 지우는 법 알려줘  → work  (맞는 길 turn)
+      3× [held] 여행 계획은 보통 어떻게 세워?  → work  (맞는 길 turn)
+      3× [held] 일정 짤 때 뭐부터 해야 돼?  → work  (맞는 길 turn)
+      3× [held] 파이썬 스크립트는 어떻게 실행해?  → work  (맞는 길 turn)
+      3× [written] 계획 세우는 거 잘해?  → work  (맞는 길 turn)
+      3× [written] 문서 작성 잘하는 법 알려줘  → work  (맞는 길 turn)
+      3× [written] 일정 관리 어떻게 해?  → work  (맞는 길 turn)
+
+  ── 돌리기 전에 적어둔 대로 (real+written 55개, 반복 중 가장 나쁜 것) ──
+    model        맞음 50 (rules 47) · 해로운 3 (rules 7) · borrowed 87% — 규칙을 대신하지 않는다
+    rules→model  맞음 52 (rules 47) · 해로운 3 (rules 7) · borrowed 87% — 규칙을 대신하지 않는다

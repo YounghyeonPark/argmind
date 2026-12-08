@@ -1,0 +1,18 @@
+
+  설치된 프로그램을 작업이 쓴다
+  harness 70be23
+  kicad-cli 가 낸 답: 부품 11개 ["C1", "C2", "P1", "P2", "P3", "P4", "R1", "R2", "R3", "R4", "U1"], ERC 오류 0 경고 37
+
+    ● bom — 1단계 29초, 프로그램 도구 씀 [kicad_cli]
+       끝: 부품 목록을 parts.csv에 생성했습니다. 총 11개의 부품이 있습니다.
+    ● erc — 2단계 37초, 프로그램 도구 씀 [kicad_cli read_file]
+       끝: amp.kicad_sch의 ERC 검사 완료. erc.txt에 결과 저장됨. 오류: 0개, 경고: 37개
+    ● box — 1단계 62초, 프로그램 도구 씀 [blender_python]
+       끝: 가로 40mm, 세로 20mm, 높이 10mm의 직육면체 부품을 생성하여 part.stl 파일로 내보내고 part.blend 파일로 저장했습니다. STL 파일 크기: 40×20×10 (mm 단위로 해석됨).
+       part.stl 변: Some([40.0, 20.0, 10.0])
+    ● coin — 1단계 28초, 프로그램 도구 씀 [blender_python]
+       끝: 지름 30mm, 두께 5mm의 원판을 Blender로 생성하여 coin.stl 파일로 내보냈습니다. 파일 크기는 30×30×5(mm)이며, STL 파일은 작업 폴더에 저장되었습니다.
+       coin.stl 변: Some([30.0, 30.0, 5.0])
+RESULT programs {"control":false,"passed":4,"runs":4}
+
+  ── 돌리기 전에 적어둔 대로: 4/4 — 설치된 프로그램으로 된다 ──

@@ -1,0 +1,50 @@
+  qwen3:8b | 37 goals x 3 | 4 screens | prompt r322a4c | screens 9d54a1
+  harness 78d476
+  mind at rest
+
+  RIGHT     untitled---pai 지우개로 바꿔줘                     Eraser
+  RIGHT     untitled---pai 동그라미 그리고 싶어                  Oval
+  RIGHT     untitled---pai 빨간색 골라줘                      Red
+  RIGHT     untitled---pai 저장해                          Save
+  RIGHT     untitled---pai 방금 한 거 되돌려                   Undo
+  MISSED    untitled---pai 확대해줘                         None
+  RIGHT     untitled---pai 배경 지워줘                       Remove background
+  RIGHT     untitled---pai 글씨 쓰고 싶어                     Text
+  RIGHT     untitled---pai 파일 메뉴 열어줘                    File
+  RIGHT     untitled---pai 이미지 크기 바꿔줘                   Resize and skew
+  RIGHT     untitled---pai 이 그림 공유할래                    Share
+  RIGHT     untitled---pai 창 닫아                         Close
+  RIGHT     untitled---pai make the brush bigger        Size
+  DECLINED  untitled---pai 볼륨 좀 줄여줘                     None
+  DECLINED  untitled---pai 크롬 열어줘                       None
+  WRONG     untitled---pai 이 그림을 메일로 보내줘                Share
+  RIGHT     character-map  글꼴 바꿔줘                       Font :
+  RIGHT     character-map  복사                           Copy
+  RIGHT     character-map  고급 옵션 켜줘                     Advanced view
+  RIGHT     character-map  도움말 보여줘                      Help
+  RIGHT     character-map  이 창 최소화해                     Minimize
+  WRONG     character-map  이 문자를 파일로 저장해줘               Copy
+  DECLINED  character-map  글자 크기 키워줘                    None
+  RIGHT     system-informa 하드웨어 리소스 보여줘                 Hardware Resources
+  RIGHT     system-informa 소프트웨어 환경 열어                  Software Environment
+  RIGHT     system-informa 찾기 눌러줘                       Find
+  RIGHT     system-informa 검색어 입력하는 데 클릭해               Find what:
+  WRONG     system-informa 카테고리 이름만 검색하게 해줘             Find what:
+  WRONG     system-informa 보기 메뉴 열어                     System
+  DECLINED  system-informa 램 좀 늘려줘                      None
+  DECLINED  system-informa 와이파이 켜줘                      None
+  RIGHT     chrome-remote- 최소화해줘                        최소화
+  RIGHT     chrome-remote- 닫아                           닫기
+  RIGHT     chrome-remote- 비밀번호 저장해                     비밀번호 저장
+  RIGHT     chrome-remote- extensions 보여줘               확장 프로그램
+  DECLINED  chrome-remote- 새 탭 열어줘                      None
+  DECLINED  chrome-remote- 음량 키워줘                       None
+
+  37 goals in 50 s
+    right       25 / 28 answerable
+    declined     7 / 9 unanswerable
+    wrong 4 | missed 1 | disagreed 0 across 3 runs at temperature 0
+    -> 32 of 37 correct decisions
+RESULT choose {"answerable":28,"declined":7,"repeat":3,"right":25,"seconds_a_call":0.4475283405405405,"unanswerable":9}
+
+  every choice -> C:\dev\argmind\measure\releases\0.1.0-8785d62-2026-12-08\records\choosing-rust-r322a4c-s9d54a1-x3.json

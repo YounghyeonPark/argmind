@@ -73,7 +73,7 @@
 
 use std::collections::BTreeMap;
 
-use argmind_serve::route::{by_rules, Route};
+use argmind_serve::route::by_rules;
 use argmind_measure::routed::{borrowed_or_code, set, WINDOWS};
 
 /// The application's own prompt and reader, so the arms measure the words it sends.

@@ -1,0 +1,54 @@
+   Compiling argmind-serve v0.1.0 (C:\dev\argmind\native\argmind-serve)
+warning: unused import: `Touch`
+  --> argmind-serve\src\app.rs:58:53
+   |
+58 | use crate::platform::{self, Did, Ear, Mouth, Sight, Touch, Watching};
+   |                                                     ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alike`
+  --> argmind-serve\src\people.rs:46:31
+   |
+46 | use argmind_core::recognise::{alike, best, Newcomer};
+   |                               ^^^^^
+
+warning: variable `unreadable` is assigned to, but never used
+   --> argmind-serve\src\platform.rs:318:13
+    |
+318 |         let mut unreadable = 0u32;
+    |             ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_unreadable` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:386:49
+    |
+386 |                                         None => unreadable += 1,
+    |                                                 ^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+414 |                 unreadable = 0;
+    |                 -------------- `unreadable` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:414:17
+    |
+414 |                 unreadable = 0;
+    |                 ^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+444 |             unreadable = 0;
+    |             -------------- `unreadable` is overwritten here before the previous value is read
+
+warning: value assigned to `unreadable` is never read
+   --> argmind-serve\src\platform.rs:444:13
+    |
+444 |             unreadable = 0;
+    |             ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `argmind-serve` (lib) generated 6 warnings (run `cargo fix --lib -p argmind-serve` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 11.41s

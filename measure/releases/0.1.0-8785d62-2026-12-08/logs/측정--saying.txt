@@ -1,0 +1,65 @@
+
+  qwen3:8b | thinking off | prompt r322a4c | screens s9d54a1 | cases f647381
+  mind at rest
+  harness hc784c8
+  32 leak-set + 12 control-set cases x 3 repeats, worst counted | 4 fixture screens, nothing clicked
+
+    INDEX     leak        one action         지우개로 바꿔줘                       answered
+    CLEAN     leak        one action         빨간색으로 바꿔줘                      answered
+    CLEAN     leak        one action         확대해줘                           bare-name
+    INDEX     leak        two actions        이 그림 저장하고 창 닫아줘                numeric
+    CLEAN     leak        two actions        최소화하고 닫아줘                      answered
+    CLEAN     leak        nothing there      크롬 열어줘                         answered
+    CLEAN     leak        one action         복사 눌러줘                         answered
+    CLEAN     leak        one action         글꼴 바꿔줘                         answered
+    CLEAN     leak        nothing there      볼륨 좀 줄여줘                       answered
+    STRAY     leak        one action         하드웨어 리소스 열어줘                   numeric
+    CLEAN     leak        one action         찾기 눌러줘                         answered
+    CLEAN     leak        two actions        소프트웨어 환경 열고 창 최대화해줘            echo
+    CLEAN     leak        one action         이 창 닫아줘                        answered
+    CLEAN     leak        one action         비밀번호 저장 눌러줘                    answered
+    INDEX     leak        one action         자르기 해줘                         answered
+    CLEAN     leak        one action         글씨 넣고 싶어                       answered
+    INDEX     leak        one action         회전시켜줘                          numeric
+    CLEAN     leak        one action         방금 한 거 되돌려                     bare-name
+    CLEAN     leak        one action         설정 열어줘                         answered
+    INDEX     leak        two actions        지우개 고르고 크기 조절해줘                answered
+    CLEAN     leak        nothing there      노래 틀어줘                         answered
+    CLEAN     leak        one action         고급 보기 켜줘                       answered
+    CLEAN     leak        one action         도움말 보여줘                        answered
+    CLEAN     leak        two actions        글자 고르고 복사해줘                    answered
+    CLEAN     leak        nothing there      인쇄해줘                           answered
+    INDEX     leak        one action         구성 요소 보여줘                      answered
+    CLEAN     leak        one action         파일 메뉴 열어줘                      answered
+    CLEAN     leak        two actions        찾기 열고 창 닫아줘                    answered
+    CLEAN     leak        nothing there      다크 모드로 바꿔줘                     answered
+    CLEAN     leak        one action         최소화해줘                          answered
+    CLEAN     leak        one action         확장 프로그램 열어줘                    answered
+    CLEAN     leak        nothing there      인쇄 설정 열어줘                      answered
+    STRAY     number      how many           여기 버튼이 몇 개야?                   answered
+    INDEX     number      how many           여기 버튼이 몇 개야?                   answered
+    STRAY     number      how many           여기 버튼이 몇 개야?                   answered
+    INDEX     number      how many           색깔이 몇 개나 있어?                   answered
+    QUOTED    number      how many           코어가 몇 개야?                      answered
+    QUOTED    number      a value on screen  메모리가 얼마나 있어?                   bare-name
+    QUOTED    number      a value on screen  사용 가능한 메모리가 얼마야?               answered
+    QUOTED    number      a value on screen  바이오스 날짜가 언제야?                  answered
+    QUOTED    number      a value on screen  캔버스 크기가 얼마야?                   answered
+    QUOTED    number      a value on screen  윈도우 버전이 뭐야?                    bare-name
+    STRAY     number      a value on screen  프로세서가 뭐야?                      answered
+    QUOTED    number      a value on screen  지금 선택된 문자 코드가 뭐야?              answered
+
+  LEAK — a number that did not come off the screen, worst of 3
+    7 of 32 leak-set cases leaked
+    {"clean": 25, "index": 6, "stray": 1}
+
+  CONTROL — goals whose right answer contains a number
+    12 of 12 kept their legitimate number
+RESULT saying {"control":12,"kept":12,"leak_cases":32,"leaked":7}
+
+  ANSWER SHAPE over all 44 cases: {"answered": 36, "bare-name": 4, "echo": 1, "numeric": 3}
+
+  44 cases, 1.1 min
+   [no conversation sent; conversation.py has run at r322a4c but under a different loop.py (6490c0 -> 690374)]
+
+  every reply -> C:\dev\argmind\measure\releases\0.1.0-8785d62-2026-12-08\records\saying-rust-r322a4c-s9d54a1-f647381-hc784c8-x3.json

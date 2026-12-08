@@ -49,13 +49,18 @@ pub struct Local {
     /// argmind's own work so the conversation's model can stay on a 16 GB card beside it: with both
     /// whole, the card held one and a turn waited 6–10 s for its model to come back.
     pub num_gpu: Option<u32>,
+    /// **A temperature and a seed instead of 0** — `None` is every request this tree has sent.
+    /// For measuring only: at temperature 0 qwen3:14b gives one answer a prompt, so twelve tasks
+    /// run once are twelve answers and not a rate (2026-12-09). A seed makes each draw repeatable.
+    pub sampling: Option<(f64, u64)>,
 }
 
 impl Local {
     pub fn new(model: &str) -> Self {
         Local { model: model.into(), host: OLLAMA.into(), ctx: 8192, max_tokens: 4096,
                 keep_alive: "60s".into(), think: None,
-                stop_when_answered: true, stop_when_looping: true, logprobs: false, num_gpu: None }
+                stop_when_answered: true, stop_when_looping: true, logprobs: false, num_gpu: None,
+                sampling: None }
     }
 
     /// The exact bytes of the request. **A pure function of the settings and the prompt**, which is
@@ -88,8 +93,13 @@ impl Local {
         out.push_str(&format!("\"keep_alive\": {}, ", py_string(&self.keep_alive)));
         //: `num_gpu` only when set, so a request without it is byte for byte what it was.
         let layers = self.num_gpu.map(|n| format!(", \"num_gpu\": {n}")).unwrap_or_default();
+        //: And sampling only when set, the same way.
+        let temperature = match self.sampling {
+            Some((t, seed)) => format!("{t}, \"seed\": {seed}"),
+            None => "0".into(),
+        };
         out.push_str(&format!(
-            "\"options\": {{\"num_predict\": {}, \"num_ctx\": {}, \"temperature\": 0{layers}}}",
+            "\"options\": {{\"num_predict\": {}, \"num_ctx\": {}, \"temperature\": {temperature}{layers}}}",
             self.max_tokens, self.ctx));
         if let Some(think) = self.think {
             out.push_str(&format!(", \"think\": {}", if think { "true" } else { "false" }));

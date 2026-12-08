@@ -1,0 +1,36 @@
+
+  복잡한 작업 — 버그 여럿, 명세, 지저분한 자료, 실패할 수 있는 테스트
+  harness 4e00ac
+
+  ── qwen3:14b ──
+    ● 1.1 버그 셋        6단계  436초 멈춤(답을 읽지 못해 멈췄습니다)
+         [list_files read_file edit_file edit_file run✗ edit_file]
+    ● 2.1 명세대로        5단계  113초 끝
+         [list_files run run✗ write_file run]
+    ● 3.1 지저분한 CSV    4단계  103초 끝
+         [list_files write_file run read_file]
+    ● 4.1 세 군데 고치기   12단계  512초 끝
+         [list_files read_file edit_file edit_file edit_file edit_file✗ edit_file✗ edit_file edit_file✗ edit_file✗ read_file write_file]
+    ○ 5.1 실패할 수 있는 테스트  1단계   31초 끝 — 맞는 구현에서 실패: (종료 코드 1)
+         [write_file]
+    ● 6.1 나눠 옮기기      5단계  178초 끝
+         [list_files read_file write_file write_file run]
+    ● 7.1 합치기         4단계   30초 끝
+         [list_files read_file read_file write_file]
+    ○ 8.1 회의록         3단계  110초 끝 — 할 일에 김 11/15 없음
+         [list_files read_file write_file]
+    ● 9.1 압축 (Windows)  1단계   20초 끝
+         [run_windows]
+    ● 10.1 로그 골라내기 *   3단계   26초 끝
+         [list_files read_file write_file]
+    ● 11.1 설정 고치기 *    4단계  101초 끝
+         [list_files read_file edit_file edit_file]
+    ● 12.1 실행하고 남기기 *  2단계   47초 끝
+         [write_file run]
+
+    → 10/12 통과, 끝났다고 하고 틀린 것 2, 평균 142초
+      맞춘 것(1–9) 7/9 · 따로 둔 것(10–12) 3/3, 거기서 끝났다고 하고 틀린 것 0
+      모델 호출: 추론 65번 1693초 · 추론 없이 0번 0초 · 가장 긴 프롬프트 1563 토큰 (컨텍스트 8192)
+RESULT complex {"false_done":2,"model":"qwen3:14b","passed":10,"runs":12,"seconds_a_task":142.3507749083333,"thinking":true}
+    ── 돌리기 전에 적어둔 대로: 지금의 작업 반복으로 복잡한 일이 된다 · 따로 둔 셋: 바꾼 것이 일반화된다 ──
+

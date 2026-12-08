@@ -315,7 +315,6 @@ mod chosen {
         //: is. One frame compared against `HEAD_ASIDE` would be using a constant derived from
         //: medians against a statistic it was not derived from.
         let mut heads: Vec<f32> = Vec::new();
-        let mut unreadable = 0u32;
         let mut faces_found = 0u32;
         let mut embedded = std::time::Instant::now();
         let mut broke: Option<String> = None;
@@ -383,7 +382,7 @@ mod chosen {
                                 if let Some(face) = biggest {
                                     match face.head_on() {
                                         Some(h) => heads.push(h),
-                                        None => unreadable += 1,
+                                        None => {}
                                     }
                                     //: **Embedding stays on the slow cadence.** A stranger does not
                                     //: arrive three times a second, and 45 ms a pass spent for
@@ -411,7 +410,6 @@ mod chosen {
                 looker = None;
                 gave_up = false;
                 heads.clear();
-                unreadable = 0;
             }
 
             if began.elapsed().as_secs_f64() < MOVING_WINDOW {
@@ -441,7 +439,6 @@ mod chosen {
             };
             let face = faces_found > 0;
             heads.clear();
-            unreadable = 0;
             faces_found = 0;
             saw(super::Seen { moved: middle >= MOVING, facing, face, took: so_far,
                               broke: broke.take() });

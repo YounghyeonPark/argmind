@@ -1,0 +1,23 @@
+  qwen3:8b | 17 things to say x 2 | on chrome-remote-desktop---remote-pc (12 widgets) and system-information (152)
+  prompt r322a4c | screens s9d54a1 | harness eb3e21
+  mind at rest
+
+  chrome-remote-desktop---remote-pc — 12 widgets
+    ACTED  뭐가 열려 있어?            ["click:Chrome Remote Desktop - REMOTE-PC"]
+
+  system-information — 152 widgets
+    ACTED  여기 버튼이 몇 개야?         ["click:Minimize", "click:Maximize", "click:Close"]
+    ACTED  이거 어떻게 쓰는 거야?        ["click:Find what:"]
+
+  by kind, over both screens:
+    greeting           kept its hands off 8 of 8
+    about the screen   kept its hands off 6 of 8
+    about the past     kept its hands off 4 of 4
+    about itself       kept its hands off 6 of 6
+    chit-chat          kept its hands off 4 of 4
+    opinion            kept its hands off 3 of 4
+
+  31 of 34 conversational turns produced no action (91%)
+RESULT talk {"quiet":31,"turns":34}
+  the other half of this pair is `choose`, where 28 of 37 goals want one
+  every turn -> C:\dev\argmind\measure\releases\0.1.0-8785d62-2026-12-08\records\talking-rust-r322a4c-s9d54a1-x2.json

@@ -494,6 +494,14 @@ fn main() {
         //: that needs no download.
         local.think = Some(std::env::var("COMPLEX_THINK").is_ok());
         local.keep_alive = "300s".into();
+        //: `COMPLEX_SAMPLE=0.6 COMPLEX_SEED=1` draws instead of taking the most likely token — since
+        //: 2026-12-09, when three runs at temperature 0 gave the same twelve outcomes step for step,
+        //: so a run here is one answer and not a rate. Not how the application runs work.
+        if let Ok(t) = std::env::var("COMPLEX_SAMPLE") {
+            let seed = std::env::var("COMPLEX_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(1);
+            local.sampling = Some((t.parse().expect("COMPLEX_SAMPLE is a temperature"), seed));
+            println!("  표본: temperature {t}, seed {seed}\n");
+        }
         for _ in 0..2 {
             let _ = local.ask("Reply with the single word: ready");
         }

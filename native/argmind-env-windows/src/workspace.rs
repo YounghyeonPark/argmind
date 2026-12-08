@@ -317,7 +317,20 @@ python-docx(.docx) 나 openpyxl(.xlsx) 로 만들거나 고쳐라"));
                 let text = std::fs::read_to_string(&p).map_err(|_| format!("없는 파일: {rel}"))?;
                 //: **Exactly once**, or the edit is a guess about which one was meant — the same
                 //: rule as a click with two candidates.
-                match text.matches(find).count() {
+                //: **Unless every one was meant, said so** — since 2026-12-09, from `--bin release`:
+                //: renaming `is_leap_year` to `is_leap` through a test file met *5군데* twice and the
+                //: task stopped on three failures. `all` is offered in the refusal and not in the
+                //: tool's description, so the prompt every other task is shown does not move — at
+                //: a fixed prompt qwen3:14b answers the same, and a new line there moves tasks
+                //: wholesale. Fitted to that one task.
+                let all = args.get("all").and_then(Value::as_bool).unwrap_or(false);
+                let found = text.matches(find).count();
+                if all && found > 0 {
+                    self.backup(&p, rel)?;
+                    std::fs::write(&p, text.replace(find, replace)).map_err(|e| e.to_string())?;
+                    return Ok(format!("{rel} 에서 {found}군데를 모두 바꿨다"));
+                }
+                match found {
                     //: The file comes back with the refusal: `find` is literal text, and a model
                     //: that wrote a regex there sent the same regex again with nothing new to go on.
                     0 => Err(format!("{rel} 에서 찾을 부분이 없다. find 는 정규식이 아니라 파일에 있는 \
@@ -327,7 +340,8 @@ python-docx(.docx) 나 openpyxl(.xlsx) 로 만들거나 고쳐라"));
                         std::fs::write(&p, text.replacen(find, replace, 1)).map_err(|e| e.to_string())?;
                         Ok(format!("{rel} 에서 한 군데를 바꿨다"))
                     }
-                    n => Err(format!("{rel} 에서 {n}군데가 맞아 어느 것인지 모른다 — 더 길게 찾아라")),
+                    n => Err(format!("{rel} 에서 {n}군데가 맞아 어느 것인지 모른다 — 더 길게 찾거나, \
+{n}군데를 모두 바꾸려면 \"all\": true 를 함께 보내라")),
                 }
             }
             "run" => {
@@ -586,6 +600,26 @@ mod tests {
         let edited = w.call("edit_file", &json!({"path": "b.xlsx", "find": "PK", "replace": "x"}));
         assert!(edited.is_err_and(|e| e.contains("openpyxl")));
         assert_eq!(std::fs::read(dir.join("b.xlsx")).unwrap(), b"PK", "untouched");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn several_matches_are_refused_unless_all_are_meant() {
+        let dir = std::env::temp_dir().join(format!("argmind-ws-all-{}", std::process::id()));
+        let mut w = Workspace::new(dir.clone());
+        let body = "from util import is_leap_year\nassert is_leap_year(2000)\nassert not is_leap_year(1900)\n";
+        w.call("write_file", &json!({"path": "test_util.py", "content": body})).unwrap();
+        //: Three matches and no `all`: refused, the way named, the file untouched.
+        let one = w.call("edit_file", &json!({"path": "test_util.py", "find": "is_leap_year", "replace": "is_leap"}));
+        assert!(one.as_ref().is_err_and(|e| e.contains("3군데") && e.contains("\"all\": true")), "{one:?}");
+        assert_eq!(std::fs::read_to_string(dir.join("test_util.py")).unwrap(), body);
+        //: With it, every one.
+        let all = w.call("edit_file", &json!({"path": "test_util.py", "find": "is_leap_year", "replace": "is_leap", "all": true}));
+        assert_eq!(all.as_deref(), Ok("test_util.py 에서 3군데를 모두 바꿨다"));
+        assert_eq!(std::fs::read_to_string(dir.join("test_util.py")).unwrap(), body.replace("is_leap_year", "is_leap"));
+        //: `all` does not make a missing piece found.
+        let none = w.call("edit_file", &json!({"path": "test_util.py", "find": "is_leap_year", "replace": "x", "all": true}));
+        assert!(none.is_err_and(|e| e.contains("찾을 부분이 없다")));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

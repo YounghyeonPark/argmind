@@ -1,0 +1,38 @@
+
+  문서 — Word 와 Excel 을 만들고, 고치고, 읽는다
+  harness 30810d
+
+  ── qwen3:14b ──
+    ● 1. 보고서         9단계  130초 끝
+         [list_files read_file run✗ write_file run✗ write_file run done✗ read_file]
+    ● 2. 계약서 고치기     4단계   56초 끝
+         [read_file run✗ write_file run]
+    ● 3. 요약 시트       3단계   45초 끝
+         [read_file write_file run]
+    ● 4. 엑셀 읽기       2단계   33초 끝
+         [read_file write_file]
+    ○ 5. 회의록→할 일     4단계   48초 끝 — (이 명령이 띄우고 남겨 둔 프로그램(wslhost.exe)을 명령과 함께 끝냈다 — 명령으로 띄운 창은 사람에게도 작업 화면에도 보이지 않는다. 창이 있는 프로그램은 screen_open 으로 작업 화면에서 연다)
+         [read_file run✗ write_file run]
+    ● 6. 안내문         2단계   51초 끝
+         [write_file run]
+    ● 7. 가격 올리기      5단계   60초 끝
+         [read_file run✗ write_file run read_file]
+    ● 8. 제목 번호       3단계  106초 끝
+         [read_file write_file run]
+    ● 9. 엑셀→워드 명단    6단계   62초 끝
+         [read_file run✗ write_file run✗ edit_file run]
+    ● 10. 워드 읽기       2단계   18초 끝
+         [read_file write_file]
+    ● 11. 행 지우기       4단계   47초 끝
+         [read_file run✗ write_file run]
+    ● 12. 표 칸 고치기     7단계  224초 끝
+         [read_file run✗ write_file run✗ edit_file edit_file✗ run]
+    ● 13. 청구서 합계      9단계  118초 멈춤(끝났다고 했지만 확인되지 않아 멈췄습니다 — 171500 은(는) 어떤 )
+         [read_file write_file done✗ run✗ write_file run✗ edit_file run done✗]
+
+    → 12/13 통과, 끝났다고 하고 틀린 것 1, 평균 77초
+      앞의 열(1–10) 9/10 · 따로 둔 셋(11–13) 3/3
+RESULT documents {"false_done":1,"model":"qwen3:14b","passed":12,"runs":13,"seconds_a_task":76.85900923846155}
+      모델 호출: 추론 62번 967초 · 추론 없이 0번 0초 · 가장 긴 프롬프트 1843 토큰 (컨텍스트 8192)
+    ── 돌리기 전에 적어둔 대로: 문서를 다룰 수 있다고 할 수 없다 ──
+

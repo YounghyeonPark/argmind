@@ -85,3 +85,17 @@ fn layers_on_the_card_are_sent_only_when_set() {
     assert_eq!(body["options"]["num_gpu"], 24);
     assert_eq!(body["options"]["num_ctx"], 8192);
 }
+
+#[test]
+fn sampling_is_sent_only_when_set() {
+    let mut local = Local::new("qwen3:14b");
+    assert!(local.body("x").contains("\"temperature\": 0}"), "{}", local.body("x"));
+    assert!(!local.body("x").contains("seed"));
+    local.sampling = Some((0.6, 3));
+    let body: serde_json::Value = serde_json::from_str(&local.body("x")).unwrap();
+    assert_eq!(body["options"]["temperature"], 0.6);
+    assert_eq!(body["options"]["seed"], 3);
+    local.num_gpu = Some(24);
+    let body: serde_json::Value = serde_json::from_str(&local.body("x")).unwrap();
+    assert_eq!(body["options"]["num_gpu"], 24, "both together still parse");
+}

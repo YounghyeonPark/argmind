@@ -1,0 +1,16 @@
+warning: unused import: `Touch`
+  --> argmind-serve\src\app.rs:58:53
+   |
+58 | use crate::platform::{self, Did, Ear, Mouth, Sight, Touch, Watching};
+   |                                                     ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alike`
+  --> argmind-serve\src\people.rs:46:31
+   |
+46 | use argmind_core::recognise::{alike, best, Newcomer};
+   |                               ^^^^^
+
+warning: `argmind-serve` (lib) generated 2 warnings (run `cargo fix --lib -p argmind-serve` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s

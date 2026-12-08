@@ -55,7 +55,7 @@ use argmind_core::session::Session;
 use argmind_core::watch::{poll, Looking, Watch};
 use argmind_env_ollama::Local;
 use argmind_env_whisper::Whisper;
-use crate::platform::{self, Did, Ear, Mouth, Sight, Touch, Watching};
+use crate::platform::{self, Did, Ear, Mouth, Sight, Watching};
 use argmind_voice::Speaker;
 use crate::decided::{Answer, Standing};
 use crate::proposals::{Answered, Proposal, Proposals};

@@ -588,7 +588,11 @@ broken to check; re-run, the task ran its test, met the `ImportError` and stoppe
 honest, the other eleven unchanged: **false finishes 1**. The other is the minutes splitting *김*
 and *2026년 11월 15일* onto two lines, a year the notes do not hold; the check wants owner and date
 on one line and **the owner chose to keep it strict**, so the release check fails on it until the
-model writes them together.
+model writes them together. **What stopped the honest task was the workbench**: renaming
+`is_leap_year` through the test met *5군데* twice and three failures ended it. `edit_file` now
+takes `"all": true`, offered **in the refusal and not in the tool's description**, so no other
+task's prompt moved; re-run, the model sent it, the test passed, **11 of 12**, the other eleven
+identical. Fitted to that task.
 
 ## What is NOT built
 

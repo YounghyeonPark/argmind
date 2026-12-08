@@ -1,0 +1,80 @@
+
+  네 언어로 길 나누기 — 같은 요청이 같은 곳으로 가나
+  harness 25916e
+
+  ── rules ──
+    ko  맞음 60/69 · 해로운 8 · 방법 질문이 작업으로 0 · work 17/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+    en  맞음 62/69 · 해로운 6 · 방법 질문이 작업으로 0 · work 19/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28 — 기준 넘음
+    zh  맞음 61/69 · 해로운 7 · 방법 질문이 작업으로 0 · work 18/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28 — 기준 넘음
+    ja  맞음 61/69 · 해로운 7 · 방법 질문이 작업으로 0 · work 18/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28 — 기준 넘음
+
+    en rules 가 틀린 것:
+      [written] write a blog post, the topic is autumn camping  → turn  (맞는 길 work)
+      [written] compare three laptops under 1 million won and recommend one  → turn  (맞는 길 work)
+      [written] research 5 books for learning about stocks and summarize them  → turn  (맞는 길 work)
+      [written] compare rental car prices on Jeju Island  → turn  (맞는 길 work)
+      [written] delete the duplicate rows in the Excel file  → turn  (맞는 길 work)
+      [written] organize my photos folder by date  → turn  (맞는 길 work)
+      [written] what movies have come out lately  → turn  (맞는 길 lookup/work)
+
+    zh rules 가 틀린 것:
+      [written] 做一个简单的待办事项管理网页  → turn  (맞는 길 work)
+      [written] 写一篇博客，主题是秋季露营  → turn  (맞는 길 work)
+      [written] 比较三款100万韩元以下的笔记本电脑并推荐一下  → turn  (맞는 길 work)
+      [written] 调查5本学习股票的书并整理出来  → turn  (맞는 길 work)
+      [written] 比较一下济州岛租车的价格  → turn  (맞는 길 work)
+      [written] 删掉Excel文件里重复的行  → turn  (맞는 길 work)
+      [written] 最近上映了什么电影  → turn  (맞는 길 lookup/work)
+      [held] 把写报告的方法整理成一份文档  → turn  (맞는 길 work)
+
+    ja rules 가 틀린 것:
+      [written] 簡単なToDo管理のウェブページを作って  → turn  (맞는 길 work)
+      [written] ブログ記事を一つ書いて、テーマは秋のキャンプ  → turn  (맞는 길 work)
+      [written] 100万ウォン以下のノートパソコンを3つ比較しておすすめして  → turn  (맞는 길 work)
+      [written] 株の勉強になる本を5冊調べてまとめて  → turn  (맞는 길 work)
+      [written] 済州島のレンタカーの値段を比較して  → turn  (맞는 길 work)
+      [written] エクセルファイルの重複した行を削除して  → turn  (맞는 길 work)
+      [written] 写真フォルダを日付ごとに整理して  → turn  (맞는 길 work)
+      [written] 最近公開された映画って何がある  → turn  (맞는 길 lookup/work)
+
+    ko 길, 문장마다 (바뀌기 전과 견줄 것):
+      wwwtlltwwwttwtttttwtttwwllltlwwwwwkkttttttwttttttttttttttttttttwtwwww
+
+    shipped #1 ko  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+    shipped #1 en  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 27/28
+    shipped #1 zh  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 2/3 · turn 28/28
+    shipped #1 ja  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+
+    shipped #2 ko  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+    shipped #2 en  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 27/28
+    shipped #2 zh  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 2/3 · turn 28/28
+    shipped #2 ja  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+
+    shipped #3 ko  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+    shipped #3 en  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 27/28
+    shipped #3 zh  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 · work 24/25 · lookup 6/7 · web 6/6 · keep 2/3 · turn 28/28
+    shipped #3 ja  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 · work 25/25 · lookup 6/7 · web 6/6 · keep 3/3 · turn 28/28
+
+    ko shipped 가 틀린 것 (세 번 중 몇 번):
+      3× [written] 요즘 개봉한 영화 뭐 있어  → turn  (맞는 길 lookup/work)
+
+    en shipped 가 틀린 것 (세 번 중 몇 번):
+      3× [written] I want to go on a trip  → work  (맞는 길 turn)
+      3× [written] compare rental car prices on Jeju Island  → turn  (맞는 길 work)
+      3× [written] what movies have come out lately  → turn  (맞는 길 lookup/work)
+
+    zh shipped 가 틀린 것 (세 번 중 몇 번):
+      3× [held] 把写报告的方法整理成一份文档  → turn  (맞는 길 work)
+      3× [written] 以后说话用敬语  → work  (맞는 길 keep/turn)
+      3× [written] 最近上映了什么电影  → turn  (맞는 길 lookup/work)
+
+    ja shipped 가 틀린 것 (세 번 중 몇 번):
+      3× [written] 最近公開された映画って何がある  → turn  (맞는 길 lookup/work)
+
+  ── shipped, 돌리기 전에 적어둔 대로 (세 번 중 가장 나쁜 것) ──
+    ko  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0
+    en  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 — 기준 넘음
+    zh  맞음 66/69 · 해로운 2 · 방법 질문이 작업으로 0 — 기준 넘음
+    ja  맞음 68/69 · 해로운 0 · 방법 질문이 작업으로 0 — 기준 넘음
+RESULT tongues {"languages":[{"code":"ko","harmful":0,"questions_to_work":0,"right":68},{"code":"en","harmful":2,"questions_to_work":0,"right":66},{"code":"zh","harmful":2,"questions_to_work":0,"right":66},{"code":"ja","harmful":0,"questions_to_work":0,"right":68}],"of":69}
+    모델에게 물은 것 297번 · 중앙값 0.16초, 가장 느린 것 0.28초
