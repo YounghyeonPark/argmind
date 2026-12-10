@@ -975,6 +975,9 @@ pub fn why_not_done(task: &Task, said: &str, tools: &dyn Tools, today: &str) -> 
     if let Some(why) = screen_contradicts(task, said) {
         return Some(why);
     }
+    if let Some(why) = size_contradicts(task, said) {
+        return Some(why);
+    }
     //: **Not the refusals**: a refusal quotes the number it refused, and the first version let the
     //: same invented *150000* through on the second try because it had now been "seen".
     //: **And the code the work wrote — code, not prose.** A test file holding `is_leap(1900)` is a
@@ -982,8 +985,20 @@ pub fn why_not_done(task: &Task, said: &str, tools: &dyn Tools, today: &str) -> 
     //: counted *every* write, and a trip plan then wrote hotel prices no page had shown into
     //: `notes.md` and was taken on the strength of its own file. So a document's numbers are
     //: checked like the closing words', and only code is a source.
-    let code: Vec<String> = written_files(task).into_iter().filter(|(p, _)| is_code(p))
+    let mut code: Vec<String> = written_files(task).into_iter().filter(|(p, _)| is_code(p))
         .map(|(_, body)| body).collect();
+    //: **And code handed to a program inline** — since 2026-12-10, from `--example app_live`, the
+    //: first time a Blender box went through the application: the box measured 40 × 20 × 10 mm,
+    //: and the finish was refused for *1000*, which was `global_scale=1000` in the code passed to
+    //: `blender_python` — saved by the workbench, never by a `write_file` step. A right task
+    //: stopped. Only a run that worked.
+    for s in task.steps.iter().filter(|s| !s.failed && s.tool == "blender_python") {
+        match &s.args {
+            Value::String(text) => code.push(text.clone()),
+            Value::Object(map) => code.extend(map.values().filter_map(Value::as_str).map(String::from)),
+            _ => {}
+        }
+    }
     //: Nor a `check`: its result repeats the plan's words, which the model wrote before anything ran.
     let seen: String = task.steps.iter().filter(|s| s.tool != "done" && s.tool != "check")
         .map(|s| s.observed.as_str())
@@ -1077,6 +1092,84 @@ fn things_asked_for(what: &str) -> Vec<String> {
 /// `!!`, twice. When the closing words name fields of the last list and something the request asked
 /// to be put somewhere, one of those fields must hold it. A closing that says it could **not** is
 /// left alone — refusing an honest failure is the wrong direction. Fitted to that case.
+/// **A size the closing words give that the exported file does not have** — since 2026-12-10, from
+/// `--example app_live`: asked for a 40 × 20 × 10 mm box, the model scaled a size-1 cube by
+/// half of what it needed, the run's own result said `live_box.stl: 20 × 10 × 5`, and it finished
+/// on *STL 파일의 크기는 40 × 20 × 10mm입니다*. Two-digit numbers that the request holds pass
+/// the number check, so nothing stopped it. Fitted to that one case: it reads only sizes written
+/// `a × b × c` and only against the newest STL sizes a program measured, and says nothing when
+/// either is absent.
+fn size_contradicts(task: &Task, said: &str) -> Option<String> {
+    let measured: Vec<[f64; 3]> = task.steps.iter().rev()
+        .find_map(|s| s.observed.split_once("내보낸 STL 의 크기:").map(|(_, rest)| rest.to_string()))?
+        .lines().filter_map(|l| triples(l.split_once(':')?.1).into_iter().next()).collect();
+    let claimed = triples(said);
+    if measured.is_empty() || claimed.is_empty() {
+        return None;
+    }
+    let same = |a: &[f64; 3], b: &[f64; 3]| {
+        let (mut a, mut b) = (*a, *b);
+        a.sort_by(|x, y| x.total_cmp(y));
+        b.sort_by(|x, y| x.total_cmp(y));
+        a.iter().zip(&b).all(|(x, y)| (x - y).abs() <= 0.5_f64.max(y.abs() * 0.01))
+    };
+    if claimed.iter().all(|c| measured.iter().any(|m| same(c, m))) {
+        return None;
+    }
+    let show = |t: &[f64; 3]| t.iter().map(|v| format!("{v}")).collect::<Vec<_>>().join(" × ");
+    Some(format!("내보낸 STL 은 {} 로 재어졌는데 마지막 말은 {} 라고 한다. 크기를 고쳐 다시 내보내고, 결과에 나온 크기를 확인한 다음에 끝내라", measured.iter().map(show).collect::<Vec<_>>().join(", "),
+                 claimed.iter().map(show).collect::<Vec<_>>().join(", ")))
+}
+
+/// Every `a × b × c` in a text — `×`, `x` or `*` between, spaces and a unit after a number allowed.
+fn triples(text: &str) -> Vec<[f64; 3]> {
+    let mut found = Vec::new();
+    let cs: Vec<char> = text.chars().collect();
+    let mut i = 0;
+    let number = |i: &mut usize| -> Option<f64> {
+        let start = *i;
+        while *i < cs.len() && (cs[*i].is_ascii_digit() || cs[*i] == '.') {
+            *i += 1;
+        }
+        cs[start..*i].iter().collect::<String>().parse().ok()
+    };
+    let skip = |i: &mut usize| {
+        while *i < cs.len() && (cs[*i] == ' ' || cs[*i].is_ascii_alphabetic() && cs[*i] != 'x') {
+            *i += 1;
+        }
+    };
+    while i < cs.len() {
+        if !cs[i].is_ascii_digit() || i > 0 && (cs[i - 1].is_ascii_digit() || cs[i - 1] == '.') {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        let mut sides = Vec::new();
+        while let Some(v) = number(&mut j) {
+            sides.push(v);
+            if sides.len() == 3 {
+                break;
+            }
+            skip(&mut j);
+            if j < cs.len() && matches!(cs[j], '×' | 'x' | 'X' | '*') {
+                j += 1;
+                while j < cs.len() && cs[j] == ' ' {
+                    j += 1;
+                }
+            } else {
+                break;
+            }
+        }
+        if sides.len() == 3 {
+            found.push([sides[0], sides[1], sides[2]]);
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    found
+}
+
 fn screen_contradicts(task: &Task, said: &str) -> Option<String> {
     const NOT: [&str; 6] = ["못", "없", "않", "실패", "안 됐", "안됐"];
     if NOT.iter().any(|n| said.contains(n)) {
@@ -1892,6 +1985,64 @@ mod tests {
         for path in ["tests/test_a.py", "a_test.go", "b.test.js", "c.spec.ts", "tests.py"] {
             assert!(is_a_test(path), "{path}");
         }
+    }
+
+    #[test]
+    fn a_number_in_code_handed_to_blender_is_a_source() {
+        let today = "2026년 12월 10일";
+        let said = "live_box.stl 을 만들었습니다. global_scale 1000 으로 밀리미터로 내보냈습니다";
+        let ran = |args: Value, failed: bool| Step { tool: "blender_python".into(), args, failed,
+                                                     observed: "(종료 코드 0)".into() };
+        //: The shape it was written from: code under `code`, the number only there.
+        let mut task = Task::new("가로 40mm 상자를 live_box.stl 로 만들어줘");
+        task.steps.push(ran(json!({"code": "export(global_scale=1000)"}), false));
+        assert_eq!(why_not_done(&task, said, &Nothing, today), None);
+        //: A bare string is code too.
+        let mut task = Task::new("가로 40mm 상자를 live_box.stl 로 만들어줘");
+        task.steps.push(ran(json!("export(global_scale=1000)"), false));
+        assert_eq!(why_not_done(&task, said, &Nothing, today), None);
+        //: A run that failed is no source, and neither is code that never held the number.
+        for (args, failed) in [(json!({"code": "export(global_scale=1000)"}), true), (json!({"code": "export()"}), false)] {
+            let mut task = Task::new("가로 40mm 상자를 live_box.stl 로 만들어줘");
+            task.steps.push(Step { tool: "read_file".into(), args: json!({}), failed: false, observed: "x".into() });
+            task.steps.push(ran(args.clone(), failed));
+            task.steps.push(ran(json!({"code": "pass"}), false));
+            let why = why_not_done(&task, said, &Nothing, today);
+            assert!(why.as_deref().is_some_and(|w| w.contains("1000")), "{args} failed={failed}: {why:?}");
+        }
+    }
+
+    #[test]
+    fn a_size_the_file_does_not_have_is_not_done() {
+        let today = "2026년 12월 10일";
+        let ran = |observed: &str| Step { tool: "blender_python".into(), args: json!({"code": "x"}), failed: false,
+                                         observed: observed.into() };
+        let measured = |sides: &str| format!("(종료 코드 0)
+
+내보낸 STL 의 크기:
+live_box.stl: {sides} (단위 없음 — 다른 프로그램은 mm 로 읽는다)");
+        let said = "live_box.stl을 만들었습니다. STL 파일의 크기는 40 × 20 × 10mm입니다.";
+        //: The shape it was written from: the file half the size the words claim.
+        let mut task = Task::new("가로 40mm 세로 20mm 높이 10mm 상자를 live_box.stl 로 만들어줘");
+        task.steps.push(ran(&measured("20 × 10 × 5")));
+        let why = why_not_done(&task, said, &Nothing, today);
+        assert!(why.as_deref().is_some_and(|w| w.contains("20 × 10 × 5")), "{why:?}");
+        //: Metres where millimetres are claimed, too.
+        task.steps.push(ran(&measured("0.04 × 0.02 × 0.01")));
+        assert!(why_not_done(&task, said, &Nothing, today).is_some());
+        //: The right file, in any order of sides and spelled with an x, is taken.
+        task.steps.push(ran(&measured("10 × 40 × 20")));
+        assert_eq!(why_not_done(&task, said, &Nothing, today), None);
+        assert_eq!(why_not_done(&task, "live_box.stl: 40x20x10 mm 로 만들었습니다", &Nothing, today), None);
+        //: Words with no size, or no measured file, say nothing.
+        let mut task = Task::new("상자를 live_box.stl 로");
+        task.steps.push(ran(&measured("20 × 10 × 5")));
+        assert_eq!(why_not_done(&task, "live_box.stl 을 만들었습니다", &Nothing, today), None);
+        let mut task = Task::new("가로 40mm 세로 20mm 높이 10mm 상자를 live_box.stl 로 만들어줘");
+        task.steps.push(ran("(종료 코드 0)"));
+        assert_eq!(why_not_done(&task, said, &Nothing, today), None);
+        assert_eq!(triples("2026년 12월 10일, 3 x 4"), Vec::<[f64; 3]>::new());
+        assert_eq!(triples("30 × 30 × 5mm 와 1.5*2*3"), vec![[30.0, 30.0, 5.0], [1.5, 2.0, 3.0]]);
     }
 
     #[test]

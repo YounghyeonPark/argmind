@@ -606,6 +606,32 @@ for `--bin release` — no temperature has a ground for being chosen, 0 reproduc
 commit for commit, and it is what ships. Sampling is a diagnostic run by hand when a release
 result flips, to tell a fragile task turning over from a real regression; never a bar.
 
+## Run inside the application — 2026-12-10
+
+`argmind-serve --example app_live`: the real server, **an empty `LOCALAPPDATA` and `USERPROFILE`
+of its own** (so neither the person's settings nor `argmind-work` is touched), no window, no
+microphone, camera or speaker, `notice` and `initiative` refused, **no button pressed**. Seven
+criteria in its header, written before the first run. **First run 3 of 7, and two of the
+failures were the application's**:
+- **Nobody was answered for ten seconds after a page opened.** `Job::Opened` ran
+  `needs::every` on the answering thread, twice — 6.8 s cold, 2.9 s warm (measured) — so a
+  sentence sent 3 s after opening was answered at 11.2 s. Now checked once, on a thread of its own;
+  what the first page's check finds comes back as `Job::Caught`. Re-run: answered at 3.0 s.
+- **A right Blender box was refused** for *1000* — `global_scale=1000` in code passed inline to
+  `blender_python`, which no `write_file` step holds. Code handed to a program is a source now.
+- **And the second run found a false finish**: a box scaled to half, the run's own result reading
+  `live_box.stl: 20 × 10 × 5`, closed on *크기는 40 × 20 × 10mm*. Two-digit numbers in the
+  request pass the number check. `size_contradicts` refuses closing words whose `a × b × c` no
+  measured STL has. Fitted to that case; `--bin programs` 4 of 4 after it.
+
+The rest passed through the application: another `Host` refused 403, a garbled sentence asked
+back with nothing started, a kept sentence on disk, English set and English out, **the work
+screen asking before writing into Character Map and 멈춰 ending the task**. Third run **6 of 7**:
+the seventh — the person's pointer and window unchanged — cannot be read while somebody uses the
+machine (the window in front became another of the owner's own), and the first two runs had read
+the pointer before the process was DPI aware, 1.5 times apart, which is a scale and not a hand.
+One run each.
+
 ## What is NOT built
 
 **It runs on Linux, and there is still no Linux environment** — which sounds contradictory and is

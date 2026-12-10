@@ -399,6 +399,9 @@ enum Job {
     Listen(bool),
     /// A page opened: send it the snapshot it needs to draw itself.
     Opened(Sender<String>),
+    /// What the first page's check of the needs found missing and answered *always allow* — acted
+    /// on here, on the thread that owns the voice and the camera, after the check ran elsewhere.
+    Caught(Vec<String>),
 }
 
 fn escape(s: &str) -> String {
@@ -4083,6 +4086,24 @@ pub fn run(how: How) {
                         which_one(&mut desk, &agent_out, about, said);
                     }
                 }
+                Job::Caught(keys) => {
+                    for key in keys {
+                        agent_out.send("note",
+                                       &format!("{} — 전에 항상 허용하셨으므로 진행합니다",
+                                                crate::decided::what(&key)));
+                        fix(&agent_out, &agent_model, &key);
+                    }
+                    adopt_voice(&mut desk, &agent_out);
+                    //: **A standing 허용 turns the camera on without being asked again**, the
+                    //: same arrangement the microphone and the installs already have. Two
+                    //: places used to report a standing answer and not honour it, and the page
+                    //: then said *물어보지 않고 진행합니다* beside something that was not
+                    //: running; this is the third and it is wired the same way rather than
+                    //: differently.
+                    if crate::decided::standing("camera") == Some(Standing::Allowed) {
+                        switch_camera(&mut desk, &agent_out, true);
+                    }
+                }
                 Job::Opened(tx) => {
 
                     let _ = tx.send(sse("hello", &hello(&desk, &agent_model)));
@@ -4098,29 +4119,32 @@ pub fn run(how: How) {
                     //: three-minute build and its progress has to go somewhere a person can see;
                     //: at startup there is no page connected and the notes would go nowhere. Once
                     //: per process, so a second window cannot start a second build.
-                    if !caught_up {
-                        caught_up = true;
-                        for key in standing_yes_and_missing(&agent_model) {
-                            agent_out.send("note",
-                                           &format!("{} — 전에 항상 허용하셨으므로 진행합니다",
-                                                    crate::decided::what(&key)));
-                            fix(&agent_out, &agent_model, &key);
-                        }
-                        adopt_voice(&mut desk, &agent_out);
-                        //: **A standing 허용 turns the camera on without being asked again**, the
-                        //: same arrangement the microphone and the installs already have. Two
-                        //: places used to report a standing answer and not honour it, and the page
-                        //: then said *물어보지 않고 진행합니다* beside something that was not
-                        //: running; this is the third and it is wired the same way rather than
-                        //: differently.
-                        if crate::decided::standing("camera") == Some(Standing::Allowed) {
-                            switch_camera(&mut desk, &agent_out, true);
-                        }
+                    //: **Checked when a page opens, not at startup**, and **not on this thread**.
+                    //: Checking once at boot would mean a server left running overnight still
+                    //: telling you about something you installed an hour ago. It ran here, twice
+                    //: — once for the standing answers and once for the page — and the check is
+                    //: 6.8 s cold and 2.9 s warm on this machine (measured 2026-12-10), so for about
+                    //: ten seconds after every launch nobody was answered: `--example app_live` sent
+                    //: a sentence 3 s after the page opened and its reply came at 11.2 s. Now it is
+                    //: checked once, beside the conversation, and what the first page's check
+                    //: finds comes back as `Job::Caught`.
+                    let first = !caught_up;
+                    caught_up = true;
+                    {
+                        let (tx, model, jobs) = (tx.clone(), agent_model.clone(), desk.jobs.clone());
+                        std::thread::spawn(move || {
+                            let needs = crate::needs::every(&model);
+                            let decided = crate::decided::remembered();
+                            let _ = tx.send(sse("needs", &needs_as_json(&needs, &decided)));
+                            if first {
+                                let keys = needs.iter().filter(|n| !n.present && n.fix.is_some())
+                                    .map(|n| n.key.to_string())
+                                    .filter(|k| decided.get(k.as_str()) == Some(&Standing::Allowed))
+                                    .collect();
+                                let _ = jobs.send(Job::Caught(keys));
+                            }
+                        });
                     }
-                    //: **Checked when a page opens, not at startup.** Checking once at boot would
-                    //: mean a server left running overnight still telling you about something you
-                    //: installed an hour ago.
-                    let _ = tx.send(sse("needs", &needs_json(&agent_model)));
                     //: **And what has already been answered**, so the settings panel is drawn
                     //: without anybody having to press 다시 확인 to find out what they agreed to.
                     let _ = tx.send(sse("decisions", &decisions_json()));
@@ -4131,8 +4155,8 @@ pub fn run(how: How) {
                     //: **What it is trying to be**, so the sliders and the goal are drawn where
                     //: they were left rather than at rest.
                     let _ = tx.send(sse("mind", &mind_json(&desk.session.mind)));
-                    //: **After `adopt_voice` above**, so `matters` is drawn against the voice that
-                    //: is actually speaking rather than the one this process started with.
+                    //: The voice speaking now; when `Job::Caught` adopts a better one, `adopt_voice`
+                    //: sends this row again itself, so `matters` follows the voice that speaks.
                     let _ = tx.send(sse("voice-seed", &voice_json(desk.voice_is)));
                     //: **And what it currently thinks**, so a page opened halfway through a session
                     //: shows the thought rather than an empty panel that fills in thirty seconds.
