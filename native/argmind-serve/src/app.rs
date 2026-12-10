@@ -564,18 +564,32 @@ fn think(desk: &mut Desk, out: &Listeners, text: &str) {
     //: waiting it is the turn's to accept, as it always was; sent to work, the task is given the
     //: request the last reply asked about — the owner's *실행해줘* once started a task whose whole
     //: request was *실행해줘* — and with nothing asked about, no task starts.
+    //:
+    //: **And with nothing to say yes to, nothing is done** — since 2026-12-10, from
+    //: `--example requests_live`: *실행해줘* arrived while a task ran, with no row waiting and no
+    //: offer in the last reply, went to a turn, and the turn answered *알겠습니다. 실행해 드릴게요*
+    //: beside a row pressing Enter in the window in front — the person's editor. The turn had no
+    //: referent and guessed one from the screen; with 확인 없이 실행 on, as the owner has it, the
+    //: Enter would have been pressed. Asked back now, the way a garbled sentence is.
     let mut route = route;
     let mut request = text.to_string();
+    let mut nothing_to_accept = false;
     if argmind_core::converse::goes_ahead(text) {
         if !desk.proposals.waiting().is_empty() {
             route = crate::route::Route::Turn;
-        } else if route == crate::route::Route::Work {
+        } else {
             match argmind_core::converse::offer_answered(&desk.session.history) {
-                Some(asked) => {
+                Some(asked) if route == crate::route::Route::Work => {
                     out.record("길", &format!("work — 「{asked}」에 대한 승낙"));
                     request = asked;
                 }
-                None => route = crate::route::Route::Turn,
+                Some(_) => route = crate::route::Route::Turn,
+                //: Still a turn — *좋아* answering *잘 지내세요?* is conversation — but whatever it
+                //: wants to press is dropped below.
+                None => {
+                    route = crate::route::Route::Turn;
+                    nothing_to_accept = true;
+                }
             }
         }
     }
@@ -626,7 +640,12 @@ fn think(desk: &mut Desk, out: &Listeners, text: &str) {
     //: is said, so the person hears one answer rather than a refusal followed by a find.
     let mut intent = intent;
     let mut from_the_picture: Option<String> = None;
-    if !desk.on_web.get() && crate::decided::standing("looking") == Some(Standing::Allowed)
+    if nothing_to_accept && !intent.effects.is_empty() {
+        out.record("길", "승낙할 것이 없어 누르려던 것을 버림");
+        intent.effects.clear();
+        from_the_picture = Some(crate::spoken::say(&crate::spoken::NOTHING_TO_GO_AHEAD, &speaking(desk), &[]));
+    }
+    if !nothing_to_accept && !desk.on_web.get() && crate::decided::standing("looking") == Some(Standing::Allowed)
         && crate::looking::wants_a_look(text, &intent.effects, &widgets) {
         let chose_a_place = intent.effects.iter().any(|e| e.kind == "click");
         match look_inside(desk, out, text, &intent.effects, &widgets) {

@@ -632,6 +632,21 @@ machine (the window in front became another of the owner's own), and the first t
 the pointer before the process was DPI aware, 1.5 times apart, which is a scale and not a hand.
 One run each.
 
+**And the owner's own requests, the same day** — `measure/real-requests.json`, run by
+`--example requests_live` on the same ground rules: every sentence they said to argmind in
+`conversation.jsonl`, 18 lines, 12 cases once repeats merge, each with what a good assistant does
+written from the sentence before any run. **Four need the browser pane** (the weather, three trip
+plans) and are counted *not run*, never passed: only the window makes a pane. **First run 8 of
+8**, and the harness's own slip found a defect: it sent *실행해줘* into a running task with no row
+waiting and no offer asked, and the turn answered *알겠습니다. 실행해 드릴게요* beside a row
+pressing **Enter in the person's editor** — with 확인 없이 실행 on, as the owner has it, pressed.
+A go-ahead with nothing to accept is still a turn (*좋아* can answer a question), but what it
+wanted to press is dropped and its words with it (`spoken::NOTHING_TO_GO_AHEAD`); a source test
+holds it, broken to check. Added as a thirteenth case, criterion first; **second run 9 of 9**, the
+new case dropping a press the model wanted again. **The criteria are thin on what is said**:
+*고마워* answered *안녕하세요! 도와드릴게요* passed, because the bar was *nothing started*. One run
+each.
+
 ## What is NOT built
 
 **It runs on Linux, and there is still no Linux environment** — which sounds contradictory and is

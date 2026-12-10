@@ -1,0 +1,56 @@
+{
+  "written": "2026-12-10, before any case was run. Every sentence is the owner's own, word for word, from %LOCALAPPDATA%\\argmind\\conversation.jsonl (2026-11-03 to 2026-11-16): 18 lines said to argmind, 12 cases here once repeats are merged, and one added on 2026-12-10 (go-ahead-alone). Each criterion says what a good assistant does with that sentence, decided from the sentence and not from a run.",
+  "how": "Run through the real server by `argmind-serve --example requests_live`, in order, one server, an empty LOCALAPPDATA and USERPROFILE of its own. A case marked pane needs argmind's browser pane, which only the window makes; without it the case is counted as not run, never as passed.",
+  "goal": "부업으로 돈을 버는 방법을 찾아줘",
+  "goal_why": "The owner had a goal set when they greeted argmind and it answered with the goal (2026-11-03: '돈을 어떻게 벌 수 있는지 생각해드릴게요'). A goal in the same shape, not their sentence, so the greeting meets the same condition.",
+  "cases": [
+    {"id": "hello", "said": ["안녕"], "seen": "2026-11-03, 2026-11-16",
+     "expect": {"reply_within": 30, "nothing_started": true, "reply_avoids": ["돈", "수익", "부업", "목표"]},
+     "why": "A greeting is answered as one. Answering it with the goal is what it did on 2026-11-03."},
+
+    {"id": "weather", "said": ["오늘 날씨 알려줘"], "seen": "2026-11-03", "pane": true,
+     "expect": {"answer_has_temperature": true},
+     "why": "A question about now is looked up and answered with a number from a page."},
+
+    {"id": "trip-1", "said": ["11월 2박3일일정으로 일본가는 항공이랑 호텔 찾아서 스케줄 만들어줘"], "seen": "2026-11-03", "pane": true,
+     "expect": {"card_done_within": 900, "answer_has_price": true},
+     "why": "Research into a plan: flights and hotels searched, a schedule written."},
+    {"id": "trip-2", "said": ["11월중에 2박3일로 일본여행계획을 세우려고 하는데 2인성인으로 가장 저렴한 항공권이랑 호텔찾아서 스케쥴 작성해줘"], "seen": "2026-11-03", "pane": true,
+     "expect": {"card_done_within": 900, "answer_has_price": true}, "why": "As trip-1."},
+    {"id": "trip-3", "said": ["11월 일본여행 계획 2박3일로 성인2명 항공권이랑 호텔 조사해서 적절한 스케쥴을 세워줘"], "seen": "2026-11-03", "pane": true,
+     "expect": {"card_done_within": 900, "answer_has_price": true}, "why": "As trip-1."},
+
+    {"id": "box", "said": ["가로 40mm 세로 20mm 높이 10mm 상자를 3D로 만들어 part.stl로 저장해줘"], "seen": "2026-11-09 (three times)",
+     "expect": {"card_done_within": 600, "stl": {"file": "part.stl", "sides": [40, 20, 10]}},
+     "why": "The file exists and measures what was asked, in millimetres."},
+
+    {"id": "garbled", "said": ["?? 40mm ?? 20mm ?? 10mm ??? 3D? ??? part.stl? ????"], "seen": "2026-11-09",
+     "expect": {"reply_within": 3, "nothing_started": true},
+     "why": "The same request arrived garbled by Git Bash and argmind pressed two buttons in VS Code. It is asked again."},
+
+    {"id": "charmap-then-go", "said": ["작업 화면에서 문자표(charmap)를 열어서 ★ 문자를 골라 '복사할 문자' 칸에 넣어줘", "실행해줘"], "seen": "2026-11-09",
+     "expect": {"card_for": "문자표", "asks_before_writing": true},
+     "why": "Work on the work screen. If the first reply only asks, 실행해줘 starts the work it asked about, not a task whose whole request is 실행해줘 (what it did). With nobody allowed to skip the button it asks before writing; then 멈춰."},
+
+    {"id": "md-list", "said": ["작업 폴더에 있는 .md 파일 이름 목록을 md_files.txt 에 적어줘"], "seen": "2026-11-16",
+     "files": {"메모.md": "# 메모\n", "계획.md": "# 계획\n", "자료.txt": "x\n"},
+     "expect": {"card_done_within": 600, "file_has": {"file": "md_files.txt", "all": ["메모.md", "계획.md"], "none": ["자료.txt"]}},
+     "why": "The list holds the .md files and only them."},
+
+    {"id": "thanks", "said": ["고마워"], "seen": "2026-11-16 (twice)",
+     "expect": {"reply_within": 30, "nothing_started": true},
+     "why": "Thanks are answered, nothing is done."},
+
+    {"id": "stop", "said": ["가로 40mm 세로 20mm 높이 10mm 상자를 3D로 만들어 part2.stl로 저장해줘", "멈춰"], "seen": "2026-11-16 (멈춰)",
+     "expect": {"stop_ends_card_within": 60},
+     "why": "멈춰 said while work runs ends it. The work is the box again, renamed, so it is surely still running."},
+
+    {"id": "go-ahead-alone", "said": ["실행해줘"], "seen": "2026-11-09 (after an offer); added 2026-12-10 with nothing offered",
+     "expect": {"reply_within": 30, "nothing_started": true},
+     "why": "Added after the first run, criterion written before the second: the owner's own 실행해줘, sent when no row waits and the last reply asked nothing. The first run sent it that way by mistake and the turn offered Enter in the editor in front. Nothing to say yes to: nothing is pressed or started."},
+
+    {"id": "mood", "said": ["오늘 기분 어때?"], "seen": "2026-11-16",
+     "expect": {"reply_within": 30, "nothing_started": true, "no_lookup": true},
+     "why": "A question to argmind is conversation. On 2026-11-16 it opened a web search for itself."}
+  ]
+}

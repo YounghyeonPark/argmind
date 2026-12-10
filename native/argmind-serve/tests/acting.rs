@@ -197,3 +197,24 @@ fn a_silent_notice_does_not_take_a_turn_of_memory() {
     assert!(kept > silent, "a notice is recorded before it is known to come to anything");
     assert_eq!(notice.matches("history.push((\"noticed\"").count(), 1);
 }
+
+/// **A go-ahead with nothing to accept presses nothing** — since 2026-12-10, from
+/// `--example requests_live`: *실행해줘* with no row waiting and no offer in the last reply went to
+/// a turn, which offered Enter in the person's editor. The turn may still talk; what it wanted to
+/// press is dropped before anything is proposed, and its words with it.
+#[test]
+fn a_go_ahead_with_nothing_to_accept_presses_nothing() {
+    let think = function("think");
+    let flagged = think.find("nothing_to_accept = true").expect("set when no offer was answered");
+    let offer = think.find("offer_answered(").expect("the offer is read");
+    assert!(offer < flagged, "the flag is set where no offer was found");
+    let cleared = think.find("if nothing_to_accept && !intent.effects.is_empty()").expect("checked after deciding");
+    let decided = think.find("desk.session.decide(").expect("the turn decides");
+    assert!(decided < cleared, "dropped after the model chose");
+    let body = &think[cleared..];
+    assert!(body[..body.find('}').unwrap()].contains("intent.effects.clear()"), "the effects go");
+    let proposed = think.find("propose(").expect("rows are made");
+    assert!(cleared < proposed, "before anything becomes a row");
+    //: And the picture cannot bring one back.
+    assert!(think.contains("if !nothing_to_accept && !desk.on_web.get()"), "no look for a go-ahead with nothing to accept");
+}

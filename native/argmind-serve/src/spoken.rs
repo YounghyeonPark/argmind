@@ -72,6 +72,13 @@ pub const UNREADABLE: Sentence = [
     "文字が化けていて読めません。もう一度言ってください。",
 ];
 pub const CARRYING_ON: Sentence = ["알겠습니다 — 이어서 할게요", "Got it — carrying on", "好的 — 我接着做", "わかりました — 続けます"];
+/// A bare go-ahead with nothing to go ahead with — no row waiting, nothing the last reply asked.
+pub const NOTHING_TO_GO_AHEAD: Sentence = [
+    "무엇을 실행할지 모르겠어요 — 기다리는 실행 줄도, 제가 여쭌 일도 없어요. 하실 일을 말씀해 주세요",
+    "I'm not sure what to go ahead with — nothing is waiting and I haven't asked about anything. Tell me what to do",
+    "我不确定要执行什么 — 没有等待中的操作,我也没有问过什么。请告诉我要做什么",
+    "何を実行すればいいかわかりません — 待っている実行も、私がお尋ねしたこともありません。やることを教えてください",
+];
 pub const WEB_CLOSED: Sentence = ["웹 칸을 닫았습니다", "Closed the web pane", "已关闭网页栏", "ウェブ欄を閉じました"];
 pub const WEB_OPENED: Sentence = [
     "웹 칸에 열었습니다 — {0}", "Opened in the web pane — {0}", "已在网页栏打开 — {0}", "ウェブ欄で開きました — {0}",
@@ -181,7 +188,7 @@ pub const LOOKED_NOTHING: Sentence = [
 
 /// Every sentence above — a test counts the `Sentence =` in this file so none is left out.
 pub const ALL: &[&Sentence] = &[
-    &DID_NOT_FOLLOW, &KEPT, &KEEP_WHAT, &KEEP_FULL, &UNREADABLE, &CARRYING_ON, &WEB_CLOSED, &WEB_OPENED,
+    &DID_NOT_FOLLOW, &KEPT, &KEEP_WHAT, &KEEP_FULL, &UNREADABLE, &CARRYING_ON, &NOTHING_TO_GO_AHEAD, &WEB_CLOSED, &WEB_OPENED,
     &WEB_SEARCHED, &OWN_HALTED, &WORK_HALTED, &OWN_GIVES_WAY, &STILL_WORKING, &WORK_STARTED, &NO_WORKBENCH,
     &TASK_ASKS, &TASK_NOT_FINISHED, &TASK_STOPPED, &LOOKED_UP, &NOT_LOOKED_UP, &ERRAND_EMPTY,
     &ERRAND_TOO_LONG, &ERRAND_FULL, &ERRAND_DONE, &ERRAND_ASKS, &OWN_REPORT, &OWN_FINISHED, &OWN_GAVE_WAY,
